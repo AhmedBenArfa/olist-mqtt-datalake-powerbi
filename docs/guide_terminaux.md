@@ -161,6 +161,7 @@ pendant la coupure, ils sont perdus. Il en garde au plus 1 000 par client décon
 
 | Symptôme | Cause probable | Solution |
 | --- | --- | --- |
+| `'Get-Content' n'est pas reconnu en tant que commande interne` | Le terminal est l'Invite de commandes (`cmd.exe`), pas PowerShell | Ouvrir un onglet Windows PowerShell, ou utiliser `type "chemin\fichier"` dans `cmd` |
 | `ConnectionRefusedError` | Le broker n'est pas lancé, ou pas sur le port 1884 | Lancer le terminal 1 ; vérifier `mqtt.port` dans `config\config.json` |
 | Le subscriber ne reçoit rien | Lancé après le publisher, ou topic différent | Lancer le subscriber d'abord ; topic `business/livraisons` partout |
 | Tout est compté en doublons | `run_id` déjà utilisé | Prendre un nouveau `run_id` |
