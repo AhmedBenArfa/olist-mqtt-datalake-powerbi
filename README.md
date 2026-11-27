@@ -220,6 +220,14 @@ n'est codé en dur.
 .\env\Scripts\python.exe scripts\run_checks.py --config config\config.json
 ```
 
+Tests de robustesse du flux (avec un `run_id` de test, distinct du rejeu principal) :
+
+```powershell
+# Parcours complet + doublon de transport + messages invalides
+.\env\Scripts\python.exe scripts\06_publisher.py --config config\config.json --scenario natif --run-id test_parcours --from-date 2017-06-01 --limit 200 --rate 50 --duplicate-every 50 --send-invalid
+# Coupure : arrêter le subscriber (Ctrl+C), publier, relancer le subscriber, comparer les bilans de results\
+```
+
 Évaluation (scénario injecté, mesures du pipeline) :
 
 ```powershell
@@ -310,10 +318,11 @@ Les définitions des mesures sont dans [`docs/mesures_dax.md`](docs/mesures_dax.
 | 1 | Test Mosquitto `business/test` | ✅ |
 | 1 | Dictionnaire des trois sources (`00_profile_sources.py`) | ✅ |
 | 1 | `01_prepare_orders.py` + contrôles de jointure | ✅ |
-| 1 | `02_split_periods.py` + manifeste des périodes | ⬜ |
-| 1 | `common/features.py` + conventions de calcul | ⬜ |
-| 2 | `common/quality.py`, publisher, subscriber (Bronze, Silver) | ⬜ |
-| 2 | Tests doublon et message invalide ; `03_fit_stat_rule.py` | ⬜ |
+| 1 | `02_split_periods.py` + manifeste des périodes | ✅ |
+| 1 | `common/features.py` + conventions de calcul | ✅ |
+| 2 | `common/quality.py`, publisher, subscriber (Bronze, Silver) | ✅ |
+| 2 | Tests parcours, doublon, message invalide, coupure | ✅ |
+| 2 | `03_fit_stat_rule.py` | ⬜ |
 | 3 | Isolation Forest, seuils figés, détection et Gold | ⬜ |
 | 3 | Export Gold, injections, évaluation, mesures du pipeline, `run_checks.py` | ⬜ |
 | 4 | Power BI, échantillons, README final, archive ZIP, répétition de la démo | ⬜ |

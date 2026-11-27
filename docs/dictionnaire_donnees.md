@@ -155,9 +155,9 @@ en place.
 
 | Champ | Type | Origine | Règle |
 | --- | --- | --- | --- |
-| `event_id` | texte | calculé | Déterministe à partir de `run_id` et `order_id` |
-| `run_id` | texte | argument | Identifie le rejeu |
-| `scenario` | texte | argument | `natif` ou `injecte` |
+| `event_id` | texte | calculé | `run_id:order_id` (déterministe) ; obligatoire |
+| `run_id` | texte | argument | Identifie le rejeu ; lettres, chiffres, `-`, `_` ; obligatoire |
+| `scenario` | texte | argument | `natif` ou `injecte` ; obligatoire |
 | `order_id` | texte | orders | Clé de la commande |
 | `published_at` | horodatage UTC ISO 8601 | horloge | Heure réelle d'émission |
 | `order_purchase_timestamp` | horodatage | orders | Valeur d'origine |
@@ -167,3 +167,15 @@ en place.
 | `items_price_sum` | nombre ou nul | agrégat | Somme de `price` |
 | `freight_sum` | nombre ou nul | agrégat | Somme de `freight_value` |
 | `n_items` | entier ou nul | agrégat | Nombre d'articles |
+
+Horodatages de la source au format `AAAA-MM-JJ HH:MM:SS` ; `published_at` en ISO 8601 UTC.
+Motifs de rejet et de non-éligibilité : voir `docs/etapes/04_contrat_et_qualite.md`.
+
+## Couches Bronze et Silver
+
+**Bronze** (`events.jsonl`, une ligne par réception) : `received_at` (UTC ISO 8601), `topic`,
+`qos`, `raw` (texte exact reçu). **Rejets** (`rejets.jsonl`) : mêmes champs + `reason`.
+
+**Silver** (Parquet, une ligne par `event_id`) : les 12 champs du message typés, puis
+`received_at`, `delivery_days`, `freight_ratio`, `delivered_date`, `estimated_date`,
+`is_late`, `late_days`, `region_known`, `quality_status`, `quality_reason` (22 colonnes).

@@ -14,6 +14,18 @@ ligne (entraînement) et en ligne (subscriber), pour garantir les mêmes résult
 | `is_late` | 1 si `delivered_date > estimated_date`, 0 sinon, vide si une des deux dates manque. Livraison le jour promis = à l'heure |
 | `late_days` | Différence positive des deux dates calendaires, en jours ; 0 si à l'heure ; vide si non calculable |
 
+Cas limites vérifiés (2026-11-27) : livré le jour promis à 23 h 59 → `is_late = 0` ; livré le
+lendemain à 00 h 01 → `is_late = 1`, `late_days = 1` ; date promise absente → `is_late` et
+`late_days` vides ; valeur des articles nulle → `freight_ratio` vide ; livraison avant achat →
+durée négative conservée (commande non éligible).
+
+## Découpage des périodes
+
+Tri par `order_delivered_customer_date` puis `order_id`. Les coupures tombent sur le jour
+calendaire de livraison dont la part cumulée est la plus proche de 60 % puis de 80 % (en cas
+d'égalité, le jour le plus ancien). Toutes les commandes d'un même jour sont dans la même
+période. Résultat dans `models/manifest_periodes.json`.
+
 ## Règles d'agrégation
 
 - Le ratio de fret d'un groupe = **somme du fret / somme de la valeur des articles**, jamais
