@@ -11,6 +11,18 @@
       "eligibles": 0,
       "non_eligibles": 0,
       "event_id_distincts_en_silver": 0
+    },
+    {
+      "scenario": "inconnu",
+      "debut_utc": "2026-11-27T19:01:24.692000+00:00",
+      "fin_utc": "2026-11-27T19:01:54.701000+00:00",
+      "recus": 1,
+      "rejetes": 1,
+      "doublons": 0,
+      "ecrits_silver": 0,
+      "eligibles": 0,
+      "non_eligibles": 0,
+      "event_id_distincts_en_silver": 0
     }
   ]
 }

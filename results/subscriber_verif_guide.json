@@ -1,0 +1,16 @@
+{
+  "sessions": [
+    {
+      "scenario": "natif",
+      "debut_utc": "2026-11-27T19:01:24.692000+00:00",
+      "fin_utc": "2026-11-27T19:01:54.700417+00:00",
+      "recus": 50,
+      "rejetes": 0,
+      "doublons": 0,
+      "ecrits_silver": 50,
+      "eligibles": 50,
+      "non_eligibles": 0,
+      "event_id_distincts_en_silver": 50
+    }
+  ]
+}
