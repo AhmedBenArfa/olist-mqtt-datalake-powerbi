@@ -309,7 +309,7 @@ Les définitions des mesures sont dans [`docs/mesures_dax.md`](docs/mesures_dax.
 | 1 | Mise en place du dépôt, arborescence, configuration, README | ✅ |
 | 1 | Test Mosquitto `business/test` | ✅ |
 | 1 | Dictionnaire des trois sources (`00_profile_sources.py`) | ✅ |
-| 1 | `01_prepare_orders.py` + contrôles de jointure | ⬜ |
+| 1 | `01_prepare_orders.py` + contrôles de jointure | ✅ |
 | 1 | `02_split_periods.py` + manifeste des périodes | ⬜ |
 | 1 | `common/features.py` + conventions de calcul | ⬜ |
 | 2 | `common/quality.py`, publisher, subscriber (Bronze, Silver) | ⬜ |

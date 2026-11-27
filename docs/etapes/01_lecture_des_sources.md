@@ -127,6 +127,51 @@ et la table commande.
 - Faire la moyenne des fret par article : le fret d'une commande est la **somme** du fret
   de ses articles.
 
+## 3. Comment fonctionnent les scripts de cette étape
+
+### `scripts/common/config.py` — la lecture de la configuration
+
+Ce module est utilisé par **tous** les scripts du projet. Il contient deux fonctions.
+
+| Fonction | Ce qu'elle fait |
+| --- | --- |
+| `load_config(chemin)` | Ouvre le fichier JSON, vérifie que toutes les clés obligatoires sont présentes (liste `REQUIRED_KEYS`), puis transforme chaque dossier de `paths` en chemin absolu calculé depuis la racine du projet |
+| `source_file(config, nom)` | Renvoie le chemin complet d'un des trois CSV à partir de son nom logique (`orders`, `order_items`, `customers`) |
+
+Pourquoi ces choix :
+
+- **Vérifier les clés dès le départ** : si une clé manque, le script s'arrête tout de suite
+  avec un message clair (« Clés absentes de la configuration : … ») au lieu d'échouer plus
+  loin sur une erreur obscure.
+- **Chemins calculés depuis la racine du projet** (`PROJECT_ROOT`) : le script fonctionne
+  quel que soit le dossier depuis lequel on le lance.
+
+### `scripts/00_profile_sources.py` — le profil des sources
+
+Le script **lit sans rien transformer**. Déroulement de `main()` :
+
+1. Lire les arguments (`--config`) avec `argparse`, puis la configuration.
+2. Lire chaque CSV avec `read_raw()` : **toutes les colonnes en texte**. Ainsi on constate
+   les valeurs exactement telles qu'elles sont dans le fichier, sans que pandas ne les
+   convertisse en silence.
+3. Calculer les indicateurs avec cinq fonctions :
+
+| Fonction | Ce qu'elle mesure |
+| --- | --- |
+| `profile_columns()` | Pour chaque colonne : valeurs manquantes, valeurs distinctes. Pour les dates : tentative de conversion au format exact `AAAA-MM-JJ HH:MM:SS`, nombre de valeurs non convertibles, minimum, maximum. Pour les nombres : non convertibles, minimum, maximum, négatifs, zéros |
+| `profile_orders()` | Unicité de `order_id`, répartition des statuts, périmètre livré avec et sans date |
+| `profile_items_grain()` | Grain des articles : lignes par commande, produits répétés, absence de colonne quantité, numérotation 1…n continue, doublons de clé |
+| `profile_customers()` | Unicité de `customer_id`, liste des régions |
+| `profile_keys()` | Correspondance des clés entre les tables : articles sans commande, commandes sans article, commandes sans client |
+
+4. Écrire le tout dans `quality/profil_sources.json`.
+5. **Contrôles bloquants** : si `order_id` ou `customer_id` n'est pas unique, ou si un couple
+   (`order_id`, `order_item_id`) est répété, le script renvoie le code de sortie 1. Sans clés
+   uniques, aucune jointure fiable n'est possible.
+
+Une valeur présente mais impossible à convertir est **comptée**, jamais remplacée : c'est
+la règle « aucune valeur inventée » appliquée dès la lecture.
+
 ## À savoir expliquer à l'oral
 
 - Pourquoi `order_items` n'est pas au grain commande, avec l'exemple des trois lignes.
