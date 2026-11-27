@@ -22,6 +22,7 @@ import tempfile
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_AUTHOR = "Ahmed Ben Arfa"
 DOCS_DIR = PROJECT_ROOT / "docs"
 PDF_DIR = DOCS_DIR / "pdf"
 
@@ -69,6 +70,7 @@ blockquote { border-left: 4px solid #e0a100; background: #fff8e6; margin: 10px 0
 hr { border: none; border-top: 1px solid #c9d6e3; margin: 16px 0; }
 a { color: #134e7a; }
 .saut { page-break-before: always; }
+.auteur { margin: -6px 0 14px; font-size: 11pt; font-weight: 600; color: #134e7a; }
 """
 
 
@@ -188,6 +190,19 @@ def markdown_to_html(markdown):
     return "\n".join(out)
 
 
+def add_author(body, author):
+    """Place le nom de l'auteur juste sous le titre principal du document.
+
+    Entrée : corps HTML, nom de l'auteur.
+    Sortie : corps HTML avec une ligne d'auteur après le premier titre <h1>
+    (ou en tête du document s'il n'a pas de titre).
+    """
+    line = f'<p class="auteur">{html.escape(author)}</p>'
+    if "</h1>" in body:
+        return body.replace("</h1>", "</h1>" + line, 1)
+    return line + body
+
+
 def html_page(title, body):
     """Assemble une page HTML complète avec la feuille de style."""
     return (
@@ -251,6 +266,7 @@ def main():
     parser.add_argument("--browser", help="Chemin de msedge.exe ou chrome.exe")
     parser.add_argument("--force", action="store_true", help="Régénérer tous les PDF, même à jour")
     parser.add_argument("--fichier", help="Convertir seulement ce fichier Markdown (document ponctuel)")
+    parser.add_argument("--auteur", default=DEFAULT_AUTHOR, help="Nom affiché sous le titre de chaque document")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
@@ -261,14 +277,15 @@ def main():
         # Document ponctuel (ex. récapitulatif daté) : converti seul, hors dossier complet
         document = Path(args.fichier).resolve()
         target = PDF_DIR / f"{document.stem}.pdf"
-        print_pdf(browser, html_page(document.stem, markdown_to_html(document.read_text(encoding="utf-8"))), target)
+        body = add_author(markdown_to_html(document.read_text(encoding="utf-8")), args.auteur)
+        print_pdf(browser, html_page(document.stem, body), target)
         logging.info("%s -> %s", document.relative_to(PROJECT_ROOT), target.relative_to(PROJECT_ROOT))
         return 0
 
     bodies = []
     changed = False
     for document in collect_documents():
-        body = markdown_to_html(document.read_text(encoding="utf-8"))
+        body = add_author(markdown_to_html(document.read_text(encoding="utf-8")), args.auteur)
         bodies.append(body)
         target = PDF_DIR / f"{document.stem}.pdf"
         # Un PDF contient sa date de création : le refaire sans raison le ferait
