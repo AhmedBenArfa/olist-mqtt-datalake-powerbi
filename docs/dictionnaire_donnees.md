@@ -10,8 +10,17 @@
 | Jeu de données | Brazilian E-Commerce Public Dataset by Olist |
 | Page source | <https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce> |
 | Licence | CC BY-NC-SA 4.0 |
-| Version téléchargée | à compléter |
-| Date de téléchargement | à compléter |
+| Version téléchargée | Kaggle version 2, « Data Update 2021/10/01 » (mise à jour du 2021-10-01) |
+| Date de téléchargement | 2026-11-27 |
+| Archive téléchargée | `brazilian-ecommerce.zip`, 9 CSV, 44 717 580 octets ; seuls les 3 CSV ci-dessous sont extraits |
+
+Empreintes SHA-256 des fichiers utilisés (pour vérifier qu'on travaille sur la même copie) :
+
+| Fichier | Taille (octets) | SHA-256 |
+| --- | --- | --- |
+| `olist_orders_dataset.csv` | 17 654 914 | `8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf` |
+| `olist_order_items_dataset.csv` | 15 438 671 | `0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279` |
+| `olist_customers_dataset.csv` | 9 033 957 | `983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2` |
 | Unité monétaire indiquée par la source | à compléter |
 
 ## `olist_orders_dataset.csv`
