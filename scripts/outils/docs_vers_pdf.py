@@ -250,11 +250,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--browser", help="Chemin de msedge.exe ou chrome.exe")
     parser.add_argument("--force", action="store_true", help="Régénérer tous les PDF, même à jour")
+    parser.add_argument("--fichier", help="Convertir seulement ce fichier Markdown (document ponctuel)")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
     browser = find_browser(args.browser)
     PDF_DIR.mkdir(parents=True, exist_ok=True)
+
+    if args.fichier:
+        # Document ponctuel (ex. récapitulatif daté) : converti seul, hors dossier complet
+        document = Path(args.fichier).resolve()
+        target = PDF_DIR / f"{document.stem}.pdf"
+        print_pdf(browser, html_page(document.stem, markdown_to_html(document.read_text(encoding="utf-8"))), target)
+        logging.info("%s -> %s", document.relative_to(PROJECT_ROOT), target.relative_to(PROJECT_ROOT))
+        return 0
+
     bodies = []
     changed = False
     for document in collect_documents():
