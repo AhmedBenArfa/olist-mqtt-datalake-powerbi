@@ -249,24 +249,33 @@ def main():
     """Point d'entrée : un PDF par document, puis le dossier complet."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--browser", help="Chemin de msedge.exe ou chrome.exe")
+    parser.add_argument("--force", action="store_true", help="Régénérer tous les PDF, même à jour")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
     browser = find_browser(args.browser)
     PDF_DIR.mkdir(parents=True, exist_ok=True)
     bodies = []
+    changed = False
     for document in collect_documents():
-        markdown = document.read_text(encoding="utf-8")
-        body = markdown_to_html(markdown)
+        body = markdown_to_html(document.read_text(encoding="utf-8"))
         bodies.append(body)
         target = PDF_DIR / f"{document.stem}.pdf"
+        # Un PDF contient sa date de création : le refaire sans raison le ferait
+        # apparaître modifié dans Git. On ne refait que ceux dont la source est plus récente.
+        if not args.force and target.is_file() and target.stat().st_mtime >= document.stat().st_mtime:
+            continue
         print_pdf(browser, html_page(document.stem, body), target)
+        changed = True
         logging.info("%s -> %s", document.relative_to(PROJECT_ROOT), target.relative_to(PROJECT_ROOT))
 
-    full = '<div class="saut"></div>'.join(bodies)
     target = PDF_DIR / "dossier_projet.pdf"
-    print_pdf(browser, html_page("Dossier du projet", full), target)
-    logging.info("Dossier complet -> %s", target.relative_to(PROJECT_ROOT))
+    if changed or args.force or not target.is_file():
+        full = '<div class="saut"></div>'.join(bodies)
+        print_pdf(browser, html_page("Dossier du projet", full), target)
+        logging.info("Dossier complet -> %s", target.relative_to(PROJECT_ROOT))
+    else:
+        logging.info("Tous les PDF sont à jour.")
     return 0
 
 
