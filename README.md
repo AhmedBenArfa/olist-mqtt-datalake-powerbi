@@ -204,6 +204,7 @@ n'est codé en dur.
 
 ```powershell
 # Hors ligne, une seule fois
+.\env\Scripts\python.exe scripts\00_profile_sources.py --config config\config.json
 .\env\Scripts\python.exe scripts\01_prepare_orders.py --config config\config.json
 .\env\Scripts\python.exe scripts\02_split_periods.py --config config\config.json
 .\env\Scripts\python.exe scripts\03_fit_stat_rule.py --config config\config.json
@@ -230,6 +231,12 @@ n'est codé en dur.
 
 > Cette section est tenue à jour au fil de l'écriture des scripts (voir l'état d'avancement).
 
+Documentation PDF (une fiche par étape + dossier complet dans `docs/pdf/`) :
+
+```powershell
+.\env\Scripts\python.exe scripts\outils\docs_vers_pdf.py
+```
+
 ---
 
 ## 8. Organisation du dépôt
@@ -243,6 +250,7 @@ n'est codé en dur.
 ├── source/                      3 CSV Olist, jamais modifiés, non versionnés
 ├── work/                        tables intermédiaires hors ligne (non versionné)
 ├── scripts/
+│   ├── 00_profile_sources.py    profil des 3 CSV (lecture seule) → dictionnaire des données
 │   ├── 01_prepare_orders.py     agrégation des articles + jointures → table commande
 │   ├── 02_split_periods.py      découpage 60/20/20 + manifeste des périodes
 │   ├── 03_fit_stat_rule.py      références statistiques par région
@@ -256,7 +264,8 @@ n'est codé en dur.
 │   ├── 11_measure_pipeline.py   débit, latence médiane et 95e percentile
 │   ├── run_checks.py            contrôles transverses automatiques
 │   ├── make_archive.py          archive ZIP de remise
-│   └── common/                  config, features, quality, detectors, lake_io
+│   ├── common/                  config, features, quality, detectors, lake_io
+│   └── outils/                  docs_vers_pdf.py (documentation Markdown → PDF)
 ├── datalake/                    bronze/ silver/ gold/ (non versionné, sauf exports)
 ├── models/                      règle statistique, Isolation Forest, seuils, manifeste
 ├── quality/                     commandes hors rejeu, contrôles de jointure
@@ -264,6 +273,8 @@ n'est codé en dur.
 ├── samples/                     échantillon de chaque couche
 ├── results/                     évaluation, cas examinés, mesures du pipeline
 ├── docs/                        dictionnaire, conventions de calcul, mesures DAX, journal
+│   ├── etapes/                  une fiche Markdown par étape réalisée
+│   └── pdf/                     les mêmes documents en PDF + dossier_projet.pdf
 ├── powerbi/                     rapport.pbix
 └── rapport/                     rapport final PDF (6 à 8 pages hors annexes)
 ```
@@ -297,7 +308,7 @@ Les définitions des mesures sont dans [`docs/mesures_dax.md`](docs/mesures_dax.
 | --- | --- | --- |
 | 1 | Mise en place du dépôt, arborescence, configuration, README | ✅ |
 | 1 | Test Mosquitto `business/test` | ✅ |
-| 1 | Dictionnaire des trois sources | ⬜ |
+| 1 | Dictionnaire des trois sources (`00_profile_sources.py`) | ✅ |
 | 1 | `01_prepare_orders.py` + contrôles de jointure | ⬜ |
 | 1 | `02_split_periods.py` + manifeste des périodes | ⬜ |
 | 1 | `common/features.py` + conventions de calcul | ⬜ |
