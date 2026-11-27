@@ -1,0 +1,49 @@
+{
+  "lots": [
+    {
+      "run_id": "test_parcours",
+      "scenario": "natif",
+      "entree": "D:\\Projet\\olist-mqtt-datalake-powerbi\\work\\orders_split.parquet",
+      "filtres": {
+        "from_date": "2017-06-01",
+        "to_date": null,
+        "limit": 200
+      },
+      "cadence_demandee": 50.0,
+      "commandes_emises": 200,
+      "doublons_emis": 4,
+      "invalides_emis": 3,
+      "messages_emis": 207,
+      "messages_confirmes_par_le_broker": 207,
+      "premiere_livraison_historique": "2017-06-01 04:32:15",
+      "derniere_livraison_historique": "2017-06-02 12:15:18",
+      "debut_utc": "2026-11-27T18:54:45.357224+00:00",
+      "fin_utc": "2026-11-27T18:54:49.338660+00:00",
+      "duree_secondes": 3.981,
+      "cadence_observee": 52.0
+    },
+    {
+      "run_id": "test_parcours",
+      "scenario": "natif",
+      "entree": "D:\\Projet\\olist-mqtt-datalake-powerbi\\work\\orders_split.parquet",
+      "filtres": {
+        "from_date": "2017-06-01",
+        "to_date": null,
+        "limit": 200
+      },
+      "cadence_demandee": 100.0,
+      "commandes_emises": 200,
+      "doublons_emis": 0,
+      "invalides_emis": 0,
+      "messages_emis": 200,
+      "messages_confirmes_par_le_broker": 200,
+      "premiere_livraison_historique": "2017-06-01 04:32:15",
+      "derniere_livraison_historique": "2017-06-02 12:15:18",
+      "debut_utc": "2026-11-27T18:55:35.939317+00:00",
+      "fin_utc": "2026-11-27T18:55:37.930775+00:00",
+      "duree_secondes": 1.991,
+      "cadence_observee": 100.4
+    }
+  ],
+  "total_commandes_emises": 400
+}

@@ -1,0 +1,28 @@
+{
+  "sessions": [
+    {
+      "scenario": "natif",
+      "debut_utc": "2026-11-27T18:54:42.292399+00:00",
+      "fin_utc": "2026-11-27T18:55:02.315139+00:00",
+      "recus": 206,
+      "rejetes": 2,
+      "doublons": 4,
+      "ecrits_silver": 200,
+      "eligibles": 200,
+      "non_eligibles": 0,
+      "event_id_distincts_en_silver": 200
+    },
+    {
+      "scenario": "natif",
+      "debut_utc": "2026-11-27T18:55:31.821313+00:00",
+      "fin_utc": "2026-11-27T18:55:47.841879+00:00",
+      "recus": 200,
+      "rejetes": 0,
+      "doublons": 200,
+      "ecrits_silver": 0,
+      "eligibles": 0,
+      "non_eligibles": 0,
+      "event_id_distincts_en_silver": 200
+    }
+  ]
+}
