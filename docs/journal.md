@@ -5,6 +5,7 @@ Une entrée par tâche : date, tâche, décision, difficulté.
 | Date | Tâche | Décision | Difficulté |
 | --- | --- | --- | --- |
 | 2026-11-27 | Mise en place du dépôt : Git, arborescence, `.gitignore`, `config.example.json`, environnement Python, `requirements.txt`, README | Configuration en un seul fichier JSON (pas de dépendance YAML). Graine fixée à 42. `detection.min_region_count`, `detection.retained_model` et `export.run_id` laissés à `null` en attendant les décisions. Paho MQTT figé en 2.2.0 : le client utilisera `mqtt.CallbackAPIVersion.VERSION2`. | — |
+| 2026-11-27 | Installation de Mosquitto 2.1.4 et premier échange MQTT sur `business/test` (port 1884) | Broker lancé à la main en mode `-v`. Le service Windows installé par défaut écoute sur 1883 : il est laissé tel quel, le projet utilise 1884. | Mosquitto absent au départ : installé via winget (paquet officiel Eclipse). Test réussi : le terminal de réception affiche `business/test bonjour`. |
 
 ## Décisions sur les points ouverts
 

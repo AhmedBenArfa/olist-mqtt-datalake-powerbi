@@ -296,7 +296,7 @@ Les définitions des mesures sont dans [`docs/mesures_dax.md`](docs/mesures_dax.
 | Semaine | Tâche | État |
 | --- | --- | --- |
 | 1 | Mise en place du dépôt, arborescence, configuration, README | ✅ |
-| 1 | Test Mosquitto `business/test` | ⬜ |
+| 1 | Test Mosquitto `business/test` | ✅ |
 | 1 | Dictionnaire des trois sources | ⬜ |
 | 1 | `01_prepare_orders.py` + contrôles de jointure | ⬜ |
 | 1 | `02_split_periods.py` + manifeste des périodes | ⬜ |
