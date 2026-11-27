@@ -20,7 +20,7 @@ Une entrée par tâche : date, tâche, décision, difficulté.
 | --- | --- | --- | --- | --- |
 | 1 | Périmètre du rejeu natif pour Power BI | à décider | | |
 | 2 | Nouveau lot de la démonstration | à décider | | |
-| 3 | Mesure de dispersion et combinaison des écarts | à décider | | |
+| 3 | Mesure de dispersion et combinaison des écarts | Médiane et écart absolu médian ; écart = (valeur − médiane) / (1,4826 × écart absolu médian) ; score = maximum des écarts de durée et de ratio de fret, borné à 0 par le bas | 2026-11-27 | Résiste aux valeurs extrêmes (quelques livraisons très longues ne faussent pas la référence), contrairement à moyenne et écart-type |
 | 4 | Effectif minimal par région | à décider | | |
 | 5 | Transformations et hyperparamètres d'Isolation Forest | à décider | | |
 | 6 | Modèle retenu pour l'export principal | à décider | | |
