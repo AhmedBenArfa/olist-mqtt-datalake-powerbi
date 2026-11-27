@@ -124,10 +124,17 @@ Dix-sept messages de test, chacun avec un défaut précis :
 
 Les 17 résultats sont ceux attendus.
 
-## À savoir expliquer à l'oral
+## Points clés
 
-- La différence entre rejet, non éligible et éligible, avec un exemple de chaque.
-- Pourquoi `event_id` est déterministe et comment il sert à repérer les doublons.
-- Pourquoi une région absente ne rend pas une commande non éligible.
-- Pourquoi `run_id` est filtré (nom de dossier) et `scenario` obligatoire (séparation
-  natif / injecté).
+- **Trois niveaux distincts.** Un texte non JSON est rejeté (forme illisible) ; une commande
+  livrée avant son achat est non éligible (contenu incohérent, conservée avec un motif) ; une
+  commande complète et cohérente est éligible et sera notée.
+- **`event_id` déterministe.** Construit à partir de `run_id` et `order_id`, il est identique
+  pour toutes les réceptions d'une même commande dans un rejeu : un doublon se reconnaît à un
+  `event_id` déjà vu.
+- **Région absente.** L'absence de région n'empêche pas de calculer la durée ni le ratio de
+  fret : la commande reste éligible avec `region_known = 0`, et la règle statistique
+  utilisera la référence globale. Aucune région n'est inventée.
+- **`run_id` filtré et `scenario` obligatoire.** Le `run_id` devient un nom de dossier : seuls
+  les caractères sûrs sont acceptés. Le `scenario` détermine le dossier natif ou injecté : sans
+  lui, les deux pourraient se mélanger.

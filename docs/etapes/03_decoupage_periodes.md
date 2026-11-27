@@ -110,11 +110,19 @@ est calculée **uniquement sur le test** grâce à la colonne `periode`. La colo
 n'est pas envoyée dans le message MQTT : elle sera retrouvée à partir des dates de coupure
 du manifeste. Décision à confirmer par Ahmed et l'enseignant.
 
-## À savoir expliquer à l'oral
+## Points clés
 
-- Ce que signifie « entraîner » sans étiquette : apprendre le profil habituel.
-- Pourquoi trois périodes et à quoi sert chacune.
-- Pourquoi chronologique (fuite temporelle) et pourquoi couper sur un jour entier.
-- Comment `choose_cut_days()` trouve les coupures avec la part cumulée.
-- L'exemple des deux livraisons à deux minutes d'écart.
-- Pourquoi une seule source de calcul (`features.py`) pour l'entraînement et le flux.
+- **Entraîner sans étiquette.** Faute d'étiquette d'anomalie, les détecteurs apprennent le
+  profil habituel des commandes ; une commande qui s'en écarte reçoit un score élevé.
+- **Trois périodes.** L'apprentissage sert à construire les références et le modèle, la
+  validation à régler les seuils, le test à mesurer le résultat sans aucune retouche.
+- **Chronologie et jours entiers.** Le découpage suit l'ordre des livraisons pour qu'aucune
+  commande récente n'influence l'évaluation de commandes plus anciennes (fuite temporelle).
+  Les commandes d'un même jour restent ensemble pour que la frontière soit nette.
+- **Choix des coupures.** `choose_cut_days()` calcule, jour après jour, la part cumulée des
+  commandes livrées et retient le jour le plus proche de 60 %, puis de 80 %.
+- **Retard au jour près.** Une livraison à 23 h 59 le jour promis est à l'heure ; à 00 h 01
+  le lendemain, elle compte un jour de retard.
+- **Une seule source de calcul.** `features.py` sert à la fois hors ligne et dans le
+  subscriber : une même commande obtient toujours les mêmes valeurs, à l'entraînement comme
+  dans le flux.

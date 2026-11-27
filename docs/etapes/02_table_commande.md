@@ -182,13 +182,21 @@ tracées avec le motif `date_livraison_absente`.
 | Statut de qualité (éligible ou non) | Silver, via `common/quality.py` | La qualité s'évalue sur le message reçu, pas sur le fichier source |
 | Découpage apprentissage / validation / test | Script `02_split_periods.py` | Étape suivante |
 
-## À savoir expliquer à l'oral
+## Points clés
 
-- Le schéma : agrégation → jointure articles → jointure clients → filtre → séparation.
-- Ce que fait `groupby(...).agg(...)` et pourquoi on agrège **avant** de joindre.
-- Le rôle de `how="left"` (ne perdre aucune commande) et de `validate=` (refuser une
-  multiplication).
-- Pourquoi `n_items` reste vide plutôt que 0 quand une commande n'a pas d'article.
-- Les chiffres : 96 470 commandes, 8 hors rejeu, 110 189 lignes d'articles, et le contre-exemple
-  de 113 425 lignes sans agrégation.
-- Pourquoi Parquet plutôt que CSV pour la table intermédiaire.
+- **Enchaînement.** Agrégation des articles → jointure avec les commandes → jointure avec
+  les clients → filtre `delivered` → séparation selon la présence d'une date de livraison.
+- **`groupby(...).agg(...)`.** Regroupe les lignes d'une même commande et calcule pour chaque
+  groupe la somme des prix, la somme du fret et le nombre de lignes. C'est cette étape qui
+  ramène la table au grain commande avant toute jointure.
+- **`how="left"` et `validate=`.** La jointure gauche conserve toutes les commandes, même
+  sans article ou sans client. `validate` fait échouer la jointure si une clé censée être
+  unique ne l'est pas : une multiplication de lignes est bloquée au lieu de passer inaperçue.
+- **`n_items` vide plutôt que 0.** Une commande sans aucune ligne d'article garde un nombre
+  d'articles vide ; inscrire 0 reviendrait à inventer une valeur. Elle sera marquée non
+  éligible avec le motif `sans_article`.
+- **Résultat chiffré.** 96 470 commandes dans la table, 8 hors rejeu, 110 189 lignes
+  d'articles correspondantes. Une jointure directe, sans agrégation, aurait produit 113 425
+  lignes pour 99 441 commandes.
+- **Parquet pour la table intermédiaire.** Parquet conserve les types (dates, entiers, réels,
+  valeurs vides), alors qu'un CSV les réduit à du texte qu'il faudrait reconvertir.

@@ -198,11 +198,19 @@ Le rejeu natif complet (96 470 commandes, environ 8 minutes à 200 messages/s) s
 le subscriber **au moment de sa réception**, comme le demande l'énoncé, au lieu d'être
 notée après coup.
 
-## À savoir expliquer à l'oral
+## Points clés
 
-- Le chemin d'un message : publisher → broker → `on_message` → file → lot → Bronze → Silver.
-- Pourquoi le callback ne fait que déposer dans une file, et pourquoi on écrit par lots.
-- La session persistante (identifiant fixe, `clean_session=False`) et le test de coupure.
-- Comment un doublon est détecté (`event_id` déjà vu) et pourquoi Bronze le garde quand même.
-- Le bilan 207 = 200 + 4 + 3.
-- La limite de l'acquittement automatique et celle des 1 000 messages en attente.
+- **Chemin d'un message.** Publisher → broker → `on_message` → file d'attente → lot de 5 s →
+  Bronze → validation → Silver.
+- **Callback minimal et écriture par lots.** Le callback se contente de déposer le message
+  dans une file, ce qui laisse la réception rapide ; l'écriture sur disque est regroupée
+  toutes les 5 secondes au lieu d'être faite à chaque message.
+- **Session persistante.** Avec un identifiant client fixe et `clean_session=False`, le
+  broker garde l'abonnement et les messages QoS 1 pendant un arrêt du subscriber : 300
+  commandes publiées pendant une coupure ont toutes été reçues à la relance.
+- **Doublons.** Un message dont l'`event_id` a déjà été vu est compté comme doublon et
+  n'entre pas en Silver ; Bronze le conserve quand même, car il trace tout ce qui a été reçu.
+- **Bilan équilibré.** 207 messages émis = 200 commandes conservées + 4 doublons écartés + 3
+  messages rejetés avec motif.
+- **Limites.** L'acquittement automatique expose à la perte de moins de 5 s de messages en cas
+  d'arrêt brutal ; le broker garde au plus 1 000 messages pour un client déconnecté.

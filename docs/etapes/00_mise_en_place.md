@@ -148,10 +148,18 @@ Deux horloges ne doivent jamais être confondues :
 - `order_delivered_customer_date` : date **historique** (2016–2018), pour ordonner le rejeu
   et calculer les délais.
 
-## À savoir expliquer à l'oral
+## Points clés
 
-- Le rôle du broker, du topic, du publisher et du subscriber.
-- Pourquoi le port 1884 et pas 1883.
-- La différence entre QoS 0 et QoS 1, et pourquoi la QoS 1 crée des doublons possibles.
-- Pourquoi la configuration est centralisée et pourquoi les versions sont figées.
-- Pourquoi les CSV ne sont pas dans le dépôt et comment les retrouver.
+- **Broker, topic, publisher, subscriber.** Le publisher envoie des messages au broker sur un
+  canal nommé (le topic) ; le broker les transmet à chaque abonné de ce canal. Le broker
+  transporte les messages, il ne les transforme pas et ne les conserve pas durablement.
+- **Port 1884.** L'installation de Mosquitto lance un service Windows sur le port standard
+  1883 ; le projet utilise 1884 pour éviter tout conflit, comme le prévoit l'énoncé.
+- **QoS 0 et QoS 1.** La QoS 0 envoie un message « au plus une fois » : il peut se perdre.
+  La QoS 1 le garantit « au moins une fois » : il ne se perd pas, mais peut arriver en double.
+  Le projet utilise la QoS 1 et gère donc les doublons dans le Data Lake.
+- **Configuration centralisée et versions figées.** Tous les paramètres sont dans un seul
+  fichier, et les versions des bibliothèques sont fixées : chaque poste obtient les mêmes
+  résultats, et un changement de port ou de dossier se fait en un seul endroit.
+- **Données hors dépôt.** Les CSV sont volumineux et soumis à licence ; ils se retéléchargent
+  depuis la source officielle, et leur empreinte SHA-256 permet de vérifier la copie.

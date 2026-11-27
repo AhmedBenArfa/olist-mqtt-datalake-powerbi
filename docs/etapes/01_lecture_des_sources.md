@@ -172,10 +172,17 @@ Le script **lit sans rien transformer**. Déroulement de `main()` :
 Une valeur présente mais impossible à convertir est **comptée**, jamais remplacée : c'est
 la règle « aucune valeur inventée » appliquée dès la lecture.
 
-## À savoir expliquer à l'oral
+## Points clés
 
-- Pourquoi `order_items` n'est pas au grain commande, avec l'exemple des trois lignes.
-- Pourquoi l'agrégation se fait **avant** la jointure.
-- Les trois effectifs : 96 478 livrées, 96 470 rejouées, 8 hors rejeu.
-- Pourquoi un fret à 0 n'est pas une erreur, et pourquoi la date promise à minuit impose
-  de comparer des dates calendaires.
+- **Grain des articles.** `order_items` contient une ligne par unité achetée, sans colonne
+  quantité : la commande `005d9a54…` y occupe trois lignes, dont deux pour le même produit.
+- **Agrégation avant jointure.** Regrouper les articles par `order_id` avant de les joindre
+  aux commandes garantit une ligne par commande ; sinon chaque commande serait répétée autant
+  de fois qu'elle a d'articles.
+- **Effectifs du périmètre.** 96 478 commandes livrées, dont 96 470 avec une date de
+  livraison client (rejouées) et 8 sans cette date (tracées hors rejeu, jamais complétées).
+- **Fret nul.** 383 lignes d'articles ont un fret de 0 : c'est une valeur réelle (livraison
+  offerte possible), conservée telle quelle.
+- **Date promise à minuit.** Comme la date promise est toujours enregistrée à 00:00:00, le
+  retard se calcule sur les jours calendaires ; sinon une livraison le jour promis serait
+  comptée en retard.
