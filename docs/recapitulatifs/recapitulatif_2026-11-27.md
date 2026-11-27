@@ -289,12 +289,44 @@ arborescence et configuration` à `docs: décision sur la dispersion de la règl
 6. Exports pour Power BI, injections de test, évaluation, mesure du débit et de la latence,
    contrôles transverses, puis Power BI, rapport et archive ZIP.
 
-## 11. Pour l'oral : les idées à savoir expliquer
+## 11. Notions clés du projet
 
-- Pourquoi on agrège les articles **avant** de joindre (l'exemple des 3 lignes devenues 1).
-- Ce qu'est un **rejeu** et pourquoi c'est du streaming d'événements en micro-lots.
-- Le rôle du broker, du topic, du publisher, du subscriber ; QoS 1 et doublons.
-- Bronze garde tout, Silver garde une ligne par `event_id`, Gold portera les décisions.
-- Rejet, non éligible, éligible : trois niveaux différents.
-- Pourquoi un découpage **chronologique** en trois périodes, et à quoi sert chacune.
-- Le bilan **207 = 200 + 4 + 3** et le test de coupure (300/300).
+**Agrégation avant jointure.** La table des articles contient une ligne par unité achetée.
+Si on la joignait directement aux commandes, chaque commande serait répétée autant de fois
+qu'elle a d'articles, et ses dates, sa région et ses montants seraient comptés plusieurs fois.
+On regroupe donc d'abord les articles par `order_id` (somme des prix, somme du fret, nombre
+d'articles), puis on joint. La commande `005d9a54…` passe ainsi de 3 lignes à 1.
+
+**Rejeu et streaming d'événements.** Les commandes sont historiques. Le publisher les renvoie
+une par une, dans l'ordre réel des livraisons, comme si elles arrivaient maintenant. Le
+subscriber les reçoit en continu et les traite par micro-lots de 5 secondes. C'est un flux
+d'événements rejoué : le transport et le traitement sont réels, seule la source est simulée.
+
+**Broker, topic, publisher, subscriber.** Le publisher envoie les messages au broker
+Mosquitto sur un canal nommé (le topic `business/livraisons`). Le broker les distribue au
+subscriber abonné à ce canal. Le broker transporte, il ne calcule rien et ne remplace pas le
+Data Lake.
+
+**QoS 1 et doublons.** Avec la qualité de service 1, le broker garantit qu'un message arrive
+« au moins une fois ». Il peut donc arriver deux fois. Chaque message porte un `event_id`
+stable (`run_id:order_id`), ce qui permet de reconnaître et d'écarter un doublon.
+
+**Les trois couches du Data Lake.** Bronze conserve chaque message exactement tel qu'il a été
+reçu, doublons compris, pour pouvoir tout vérifier et tout rejouer. Silver conserve une ligne
+contrôlée, typée et enrichie par commande. Gold ajoutera les scores, les seuils et les
+décisions des détecteurs.
+
+**Rejet, non éligible, éligible.** Un rejet concerne la forme : le message est illisible, il
+est isolé avec un motif. Une commande non éligible a un message lisible, mais une donnée
+absente ou incohérente : elle est conservée avec un motif, sans score. Une commande éligible
+sera notée par les détecteurs. Une commande non évaluée n'est pas déclarée normale.
+
+**Découpage chronologique.** Les détecteurs apprennent le profil habituel des commandes sur
+la période la plus ancienne (apprentissage). Leurs seuils sont réglés sur la période suivante
+(validation), puis évalués sur la plus récente (test), sans retouche. Un découpage au hasard
+laisserait le modèle s'appuyer sur des commandes postérieures à celles qu'il évalue.
+
+**Bilan du flux.** Lors du test de parcours, 207 messages ont été émis : 200 commandes
+conservées en Silver, 4 doublons écartés et 3 messages rejetés avec un motif. Lors du test
+de coupure, les 300 commandes publiées pendant l'arrêt du subscriber ont toutes été reçues à
+sa relance, grâce à la session persistante.
