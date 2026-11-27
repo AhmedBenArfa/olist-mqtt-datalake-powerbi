@@ -158,6 +158,27 @@ def parse_message(raw):
     return record, None
 
 
+def extract_partition(raw, unknown):
+    """Trouve le scénario et le run_id d'un message, même s'il est rejeté.
+
+    Entrée : charge utile brute (bytes), libellé à utiliser si l'information manque.
+    Sortie : (scenario, run_id) ; `unknown` pour chaque valeur illisible.
+    Règle : Bronze garde TOUS les messages ; il faut donc savoir où ranger un
+    message rejeté. Seules des valeurs sûres sont utilisées comme noms de dossier.
+    """
+    try:
+        payload = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return unknown, unknown
+    if not isinstance(payload, dict):
+        return unknown, unknown
+    scenario = payload.get("scenario")
+    run_id = payload.get("run_id")
+    scenario = scenario if scenario in SCENARIOS else unknown
+    run_id = run_id if isinstance(run_id, str) and RUN_ID_PATTERN.match(run_id) else unknown
+    return scenario, run_id
+
+
 def records_to_frame(records):
     """Assemble des enregistrements validés en table typée.
 
