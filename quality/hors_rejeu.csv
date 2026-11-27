@@ -1,0 +1,9 @@
+order_id,customer_id,order_status,order_purchase_timestamp,order_delivered_customer_date,order_estimated_delivery_date,customer_state,items_price_sum,freight_sum,n_items,quality_reason
+0d3268bad9b086af767785e3f0fc0133,4f1d63d35fb7c8999853b2699f5c7649,delivered,2018-07-01 21:14:02,,2018-07-24 00:00:00,SP,188.99,15.63,1,date_livraison_absente
+20edc82cf5400ce95e1afacc25798b31,28c37425f1127d887d7337f284080a0f,delivered,2018-06-27 16:09:12,,2018-07-19 00:00:00,SP,45.9,9.07,1,date_livraison_absente
+2d1e2d5bf4dc7227b3bfebb81328c15f,ec05a6d8558c6455f0cbbd8a420ad34f,delivered,2017-11-28 17:44:07,,2017-12-18 00:00:00,SP,117.3,17.53,1,date_livraison_absente
+2d858f451373b04fb5c984a1cc2defaf,e08caf668d499a6d643dafd7c5cc498a,delivered,2017-05-25 23:22:43,,2017-06-23 00:00:00,RS,179.0,15.0,1,date_livraison_absente
+2ebdfc4f15f23b91474edf87475f108e,29f0540231702fda0cfdee0a310f11aa,delivered,2018-07-01 17:05:11,,2018-07-30 00:00:00,SP,139.0,19.07,1,date_livraison_absente
+ab7c89dc1bf4a1ead9d6ec1ec8968a84,dd1b84a7286eb4524d52af4256c0ba24,delivered,2018-06-08 12:09:39,,2018-06-26 00:00:00,SP,110.99,9.13,1,date_livraison_absente
+e69f75a717d64fc5ecdfae42b2e8e086,cfda40ca8dd0a5d486a9635b611b398a,delivered,2018-07-01 22:05:55,,2018-07-30 00:00:00,SP,139.0,19.07,1,date_livraison_absente
+f5dd62b788049ad9fc0526e3ad11a097,5e89028e024b381dc84a13a3570decb4,delivered,2018-06-20 06:58:43,,2018-07-16 00:00:00,SP,329.0,25.24,1,date_livraison_absente

@@ -1,0 +1,85 @@
+{
+  "tous_controles_ok": true,
+  "effectifs": {
+    "commandes_totales": 99441,
+    "commandes_livrees": 96478,
+    "livrees_avec_date_livraison": 96470,
+    "livrees_sans_date_livraison": 8,
+    "livrees_sans_article": 0,
+    "rejouees_sans_article": 0,
+    "rejouees_region_manquante": 0,
+    "rejouees_sans_date_promise": 0,
+    "lignes_articles_du_perimetre": 110189
+  },
+  "controles": {
+    "une_ligne_par_commande_commandes_source": {
+      "lignes": 99441,
+      "order_id_distincts": 99441,
+      "ok": true
+    },
+    "une_ligne_par_commande_agregat_articles": {
+      "lignes": 98666,
+      "order_id_distincts": 98666,
+      "ok": true
+    },
+    "total_prix_articles_vs_agregat": {
+      "attendu": 13591643.7,
+      "observe": 13591643.7,
+      "ecart": 0.0,
+      "ok": true
+    },
+    "total_fret_articles_vs_agregat": {
+      "attendu": 2251909.54,
+      "observe": 2251909.54,
+      "ecart": 0.0,
+      "ok": true
+    },
+    "une_ligne_par_commande_apres_jointure_articles": {
+      "lignes": 99441,
+      "order_id_distincts": 99441,
+      "ok": true
+    },
+    "une_ligne_par_commande_apres_jointure_clients": {
+      "lignes": 99441,
+      "order_id_distincts": 99441,
+      "ok": true
+    },
+    "total_prix_articles_vs_table_commande": {
+      "attendu": 13591643.7,
+      "observe": 13591643.7,
+      "ecart": 0.0,
+      "ok": true
+    },
+    "total_fret_articles_vs_table_commande": {
+      "attendu": 2251909.54,
+      "observe": 2251909.54,
+      "ecart": 0.0,
+      "ok": true
+    },
+    "une_ligne_par_commande_table_commande_finale": {
+      "lignes": 96470,
+      "order_id_distincts": 96470,
+      "ok": true
+    },
+    "total_prix_perimetre": {
+      "attendu": 13220248.93,
+      "observe": 13220248.93,
+      "ecart": 0.0,
+      "ok": true
+    },
+    "total_fret_perimetre": {
+      "attendu": 2198145.9,
+      "observe": 2198145.9,
+      "ecart": 4.656612873077393e-10,
+      "ok": true
+    },
+    "nombre_articles_perimetre": {
+      "lignes_articles": 110189,
+      "somme_n_items": 110189,
+      "ok": true
+    },
+    "partition_livrees": {
+      "ok": true
+    }
+  }
+}
