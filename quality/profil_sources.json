@@ -1,0 +1,292 @@
+{
+  "fichiers": {
+    "orders": {
+      "fichier": "olist_orders_dataset.csv",
+      "lignes": 99441,
+      "colonnes": [
+        "order_id",
+        "customer_id",
+        "order_status",
+        "order_purchase_timestamp",
+        "order_approved_at",
+        "order_delivered_carrier_date",
+        "order_delivered_customer_date",
+        "order_estimated_delivery_date"
+      ],
+      "detail_colonnes": {
+        "order_id": {
+          "type_lu": "texte",
+          "manquants": 0,
+          "taux_manquants": 0.0,
+          "distincts": 99441
+        },
+        "customer_id": {
+          "type_lu": "texte",
+          "manquants": 0,
+          "taux_manquants": 0.0,
+          "distincts": 99441
+        },
+        "order_status": {
+          "type_lu": "texte",
+          "manquants": 0,
+          "taux_manquants": 0.0,
+          "distincts": 8
+        },
+        "order_purchase_timestamp": {
+          "type_lu": "horodatage AAAA-MM-JJ HH:MM:SS",
+          "manquants": 0,
+          "taux_manquants": 0.0,
+          "distincts": 98875,
+          "non_convertibles": 0,
+          "minimum": "2016-09-04 21:15:19",
+          "maximum": "2018-10-17 17:30:18"
+        },
+        "order_approved_at": {
+          "type_lu": "horodatage AAAA-MM-JJ HH:MM:SS",
+          "manquants": 160,
+          "taux_manquants": 0.001609,
+          "distincts": 90733,
+          "non_convertibles": 0,
+          "minimum": "2016-09-15 12:16:38",
+          "maximum": "2018-09-03 17:40:06"
+        },
+        "order_delivered_carrier_date": {
+          "type_lu": "horodatage AAAA-MM-JJ HH:MM:SS",
+          "manquants": 1783,
+          "taux_manquants": 0.01793,
+          "distincts": 81018,
+          "non_convertibles": 0,
+          "minimum": "2016-10-08 10:34:01",
+          "maximum": "2018-09-11 19:48:28"
+        },
+        "order_delivered_customer_date": {
+          "type_lu": "horodatage AAAA-MM-JJ HH:MM:SS",
+          "manquants": 2965,
+          "taux_manquants": 0.029817,
+          "distincts": 95664,
+          "non_convertibles": 0,
+          "minimum": "2016-10-11 13:46:32",
+          "maximum": "2018-10-17 13:22:46"
+        },
+        "order_estimated_delivery_date": {
+          "type_lu": "horodatage AAAA-MM-JJ HH:MM:SS",
+          "manquants": 0,
+          "taux_manquants": 0.0,
+          "distincts": 459,
+          "non_convertibles": 0,
+          "minimum": "2016-09-30 00:00:00",
+          "maximum": "2018-11-12 00:00:00"
+        }
+      }
+    },
+    "order_items": {
+      "fichier": "olist_order_items_dataset.csv",
+      "lignes": 112650,
+      "colonnes": [
+        "order_id",
+        "order_item_id",
+        "product_id",
+        "seller_id",
+        "shipping_limit_date",
+        "price",
+        "freight_value"
+      ],
+      "detail_colonnes": {
+        "order_id": {
+          "type_lu": "texte",
+          "manquants": 0,
+          "taux_manquants": 0.0,
+          "distincts": 98666
+        },
+        "order_item_id": {
+          "type_lu": "nombre",
+          "manquants": 0,
+          "taux_manquants": 0.0,
+          "distincts": 21,
+          "non_convertibles": 0,
+          "minimum": 1.0,
+          "maximum": 21.0,
+          "negatifs": 0,
+          "zeros": 0
+        },
+        "product_id": {
+          "type_lu": "texte",
+          "manquants": 0,
+          "taux_manquants": 0.0,
+          "distincts": 32951
+        },
+        "seller_id": {
+          "type_lu": "texte",
+          "manquants": 0,
+          "taux_manquants": 0.0,
+          "distincts": 3095
+        },
+        "shipping_limit_date": {
+          "type_lu": "horodatage AAAA-MM-JJ HH:MM:SS",
+          "manquants": 0,
+          "taux_manquants": 0.0,
+          "distincts": 93318,
+          "non_convertibles": 0,
+          "minimum": "2016-09-19 00:15:34",
+          "maximum": "2020-04-09 22:35:08"
+        },
+        "price": {
+          "type_lu": "nombre",
+          "manquants": 0,
+          "taux_manquants": 0.0,
+          "distincts": 5968,
+          "non_convertibles": 0,
+          "minimum": 0.85,
+          "maximum": 6735.0,
+          "negatifs": 0,
+          "zeros": 0
+        },
+        "freight_value": {
+          "type_lu": "nombre",
+          "manquants": 0,
+          "taux_manquants": 0.0,
+          "distincts": 6999,
+          "non_convertibles": 0,
+          "minimum": 0.0,
+          "maximum": 409.68,
+          "negatifs": 0,
+          "zeros": 383
+        }
+      }
+    },
+    "customers": {
+      "fichier": "olist_customers_dataset.csv",
+      "lignes": 99441,
+      "colonnes": [
+        "customer_id",
+        "customer_unique_id",
+        "customer_zip_code_prefix",
+        "customer_city",
+        "customer_state"
+      ],
+      "detail_colonnes": {
+        "customer_id": {
+          "type_lu": "texte",
+          "manquants": 0,
+          "taux_manquants": 0.0,
+          "distincts": 99441
+        },
+        "customer_unique_id": {
+          "type_lu": "texte",
+          "manquants": 0,
+          "taux_manquants": 0.0,
+          "distincts": 96096
+        },
+        "customer_zip_code_prefix": {
+          "type_lu": "texte",
+          "manquants": 0,
+          "taux_manquants": 0.0,
+          "distincts": 14994
+        },
+        "customer_city": {
+          "type_lu": "texte",
+          "manquants": 0,
+          "taux_manquants": 0.0,
+          "distincts": 4119
+        },
+        "customer_state": {
+          "type_lu": "texte",
+          "manquants": 0,
+          "taux_manquants": 0.0,
+          "distincts": 27
+        }
+      }
+    }
+  },
+  "commandes": {
+    "lignes": 99441,
+    "order_id_distincts": 99441,
+    "order_id_unique": true,
+    "repartition_statuts": {
+      "delivered": 96478,
+      "shipped": 1107,
+      "canceled": 625,
+      "unavailable": 609,
+      "invoiced": 314,
+      "processing": 301,
+      "created": 5,
+      "approved": 2
+    },
+    "livrees": 96478,
+    "livrees_avec_date_livraison_client": 96470,
+    "livrees_sans_date_livraison_client": 8,
+    "livrees_sans_date_promise": 0,
+    "non_livrees_avec_date_livraison_client": 6
+  },
+  "grain_articles": {
+    "lignes": 112650,
+    "commandes_distinctes": 98666,
+    "commandes_a_une_ligne": 88863,
+    "commandes_a_plusieurs_lignes": 9803,
+    "lignes_par_commande_max": 21,
+    "repartition_lignes_par_commande": {
+      "1": 88863,
+      "2": 7516,
+      "3": 1322,
+      "4": 505,
+      "5": 204,
+      "6": 198,
+      "7": 22,
+      "8": 8,
+      "9": 3,
+      "10": 8,
+      "11": 4,
+      "12": 5,
+      "13": 1,
+      "14": 2,
+      "15": 2,
+      "20": 2,
+      "21": 1
+    },
+    "couples_commande_produit_repetes": 7088,
+    "colonne_quantite_presente": false,
+    "numerotation_order_item_id_continue": true,
+    "doublons_order_id_order_item_id": 0
+  },
+  "clients": {
+    "lignes": 99441,
+    "customer_id_unique": true,
+    "regions_distinctes": 27,
+    "liste_regions": [
+      "AC",
+      "AL",
+      "AM",
+      "AP",
+      "BA",
+      "CE",
+      "DF",
+      "ES",
+      "GO",
+      "MA",
+      "MG",
+      "MS",
+      "MT",
+      "PA",
+      "PB",
+      "PE",
+      "PI",
+      "PR",
+      "RJ",
+      "RN",
+      "RO",
+      "RR",
+      "RS",
+      "SC",
+      "SE",
+      "SP",
+      "TO"
+    ]
+  },
+  "cles": {
+    "articles_sans_commande": 0,
+    "commandes_sans_article": 775,
+    "livrees_sans_article": 0,
+    "commandes_sans_client": 0,
+    "clients_par_commande_max": 1
+  }
+}
