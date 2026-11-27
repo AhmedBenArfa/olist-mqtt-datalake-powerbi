@@ -1,0 +1,49 @@
+{
+  "source": "work/orders_prepared.parquet",
+  "regle": "tri par order_delivered_customer_date puis order_id ; coupure sur le jour calendaire de livraison",
+  "total": 96470,
+  "coupures": {
+    "fin_apprentissage": "2018-03-20",
+    "fin_validation": "2018-06-07"
+  },
+  "periodes": {
+    "apprentissage": {
+      "effectif": 57917,
+      "part_reelle": 0.6004,
+      "part_visee": 0.6,
+      "premier_jour": "2016-10-11",
+      "dernier_jour": "2018-03-20",
+      "premiere_livraison": "2016-10-11 13:46:32",
+      "derniere_livraison": "2018-03-20 23:58:22",
+      "jours_distincts": 461
+    },
+    "validation": {
+      "effectif": 19168,
+      "part_reelle": 0.1987,
+      "part_visee": 0.2,
+      "premier_jour": "2018-03-21",
+      "dernier_jour": "2018-06-07",
+      "premiere_livraison": "2018-03-21 00:02:46",
+      "derniere_livraison": "2018-06-07 23:52:45",
+      "jours_distincts": 79
+    },
+    "test": {
+      "effectif": 19385,
+      "part_reelle": 0.2009,
+      "part_visee": 0.2,
+      "premier_jour": "2018-06-08",
+      "dernier_jour": "2018-10-17",
+      "premiere_livraison": "2018-06-08 00:04:28",
+      "derniere_livraison": "2018-10-17 13:22:46",
+      "jours_distincts": 105
+    }
+  },
+  "controles": {
+    "aucun_jour_dans_deux_periodes": true,
+    "bornes_strictement_croissantes": true,
+    "somme_effectifs_egale_total": true,
+    "aucune_periode_vide": true,
+    "order_id_unique": true,
+    "aucune_date_livraison_absente": true
+  }
+}
