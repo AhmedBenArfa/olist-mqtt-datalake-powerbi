@@ -106,7 +106,52 @@ compte comme **doublons** : c'est le comportement voulu, pas une panne.
 
 ## Vérifier ce qui a été écrit
 
+### Méthode simple : l'outil `lire_couche.py` (fonctionne dans cmd et PowerShell)
+
 Depuis `D:\Projet\olist-mqtt-datalake-powerbi` :
+
+```powershell
+# Bronze : nombre de réceptions + la première, message mis en forme
+.\env\Scripts\python.exe scripts\outils\lire_couche.py --config config\config.json --couche bronze --run-id essai_1
+
+# Les 3 premières réceptions
+.\env\Scripts\python.exe scripts\outils\lire_couche.py --config config\config.json --couche bronze --run-id essai_1 -n 3
+
+# Les messages rejetés et leur motif
+.\env\Scripts\python.exe scripts\outils\lire_couche.py --config config\config.json --couche rejets --run-id essai_doublon -n 3
+
+# Silver : nombre de lignes, statuts de qualité, première ligne
+.\env\Scripts\python.exe scripts\outils\lire_couche.py --config config\config.json --couche silver --run-id essai_1
+```
+
+**Suivre une commande d'une couche à l'autre** (démonstration) : ajouter `--order-id`.
+
+```powershell
+.\env\Scripts\python.exe scripts\outils\lire_couche.py --config config\config.json --couche bronze --run-id test_parcours --order-id 3dfab3762e9575a44c3178ceea9823ed -n 5
+.\env\Scripts\python.exe scripts\outils\lire_couche.py --config config\config.json --couche silver --run-id test_parcours --order-id 3dfab3762e9575a44c3178ceea9823ed
+```
+
+Résultat sur cet exemple : **3 réceptions en Bronze** (le doublon de transport du test 1 et la
+republication du test de reprise), **1 seule ligne en Silver**. Bronze garde tout, Silver
+garde une réception par `event_id`.
+
+### Lire une ligne Bronze
+
+Chaque ligne de `events.jsonl` contient quatre champs :
+
+| Champ | Sens |
+| --- | --- |
+| `received_at` | Heure **réelle** de réception par le subscriber (UTC) |
+| `topic` | Canal MQTT : `business/livraisons` |
+| `qos` | Niveau de service MQTT : 1 = au moins une fois |
+| `raw` | Le message **exact** reçu, en texte. C'est le JSON du publisher, d'où les `\"` quand on regarde le fichier brut |
+
+Comparer `published_at` (dans `raw`) et `received_at` donne le temps de transport.
+
+### Méthode manuelle
+
+Dans **cmd** (Invite de commandes) : `type "datalake\bronze\scenario=natif\run_id=essai_1\events.jsonl"`
+affiche tout le fichier. Dans **PowerShell** :
 
 ```powershell
 # Bronze : les 3 dernières réceptions, telles quelles
