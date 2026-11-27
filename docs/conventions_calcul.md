@@ -1,0 +1,30 @@
+# Conventions de calcul
+
+Toutes les variables sont calculées par `scripts/common/features.py`, utilisé à la fois hors
+ligne (entraînement) et en ligne (subscriber), pour garantir les mêmes résultats.
+
+## Variables par commande
+
+| Variable | Définition |
+| --- | --- |
+| `delivery_days` | (livraison client − achat) en jours décimaux, **sans arrondi** avant agrégation |
+| `freight_ratio` | `freight_sum / items_price_sum` |
+| `delivered_date` | Jour calendaire de la livraison client |
+| `estimated_date` | Jour calendaire de la date promise |
+| `is_late` | 1 si `delivered_date > estimated_date`, 0 sinon, vide si une des deux dates manque. Livraison le jour promis = à l'heure |
+| `late_days` | Différence positive des deux dates calendaires, en jours ; 0 si à l'heure ; vide si non calculable |
+
+## Règles d'agrégation
+
+- Le ratio de fret d'un groupe = **somme du fret / somme de la valeur des articles**, jamais
+  la moyenne des ratios par commande.
+- Articles + fret n'est ni une marge ni le chiffre d'affaires d'Olist.
+- Unité monétaire de la source, sans conversion.
+- Horodatages de la source conservés tels quels, sans conversion de fuseau.
+- Horodatages techniques (`published_at`, `received_at`, `decided_at`) en UTC ISO 8601.
+
+## Sens des scores
+
+À compléter lors de l'écriture des scripts 03 et 04 : les deux scores doivent **augmenter**
+avec le caractère inhabituel ; préciser ici la conversion appliquée au score renvoyé par
+scikit-learn.

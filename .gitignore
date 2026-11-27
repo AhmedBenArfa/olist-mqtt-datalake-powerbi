@@ -1,0 +1,23 @@
+# Environnement Python local
+env/
+__pycache__/
+*.pyc
+
+# Données sources Olist : déposées à la main, jamais versionnées
+source/*.csv
+
+# Tables intermédiaires et Data Lake complet (reconstruits par les scripts)
+datalake/
+work/
+
+# Configuration locale (chemins du poste) : seule config.example.json est versionnée
+config/config.json
+
+# Documents de cadrage reçus (énoncé, présentation, feuille de route) : gardés hors dépôt
+Projet_Master_BA_Logistique_MQTT_DataLake_PowerBI.docx
+Presentation_Projet_Master_BA_Logistique.pptx
+Feuille de route*.pdf
+
+# Fichiers temporaires Office et Power BI
+~$*
+*.tmp

@@ -1,0 +1,345 @@
+# Pilotage des livraisons et détection de commandes atypiques
+
+**Projet de logistique commerciale — Olist · MQTT (Mosquitto) · Data Lake Bronze / Silver / Gold · Power BI**
+
+Master Business Analytics (ESPRIT) · projet d'un mois · groupe de trois étudiants.
+
+---
+
+## 1. Le problème métier
+
+Une entreprise de distribution en ligne veut améliorer sa **qualité de service** :
+
+- **comprendre les retards** de livraison : où et quand le service se dégrade-t-il ?
+- **examiner les frais de transport inhabituels** par rapport à la valeur des commandes ;
+- **prioriser les commandes à analyser** plutôt que de tout passer en revue à la main.
+
+Le projet construit une chaîne complète qui **reçoit des commandes livrées**, **conserve
+leur historique** et **signale les profils atypiques**, puis restitue le tout dans deux pages
+Power BI destinées aux responsables business.
+
+> **Ce que fait le modèle — et ce qu'il ne fait pas.**
+> Il réalise un **diagnostic après livraison** : il repère des commandes dont la durée ou les
+> frais sortent de l'ordinaire. Il **ne prédit pas** un retard avant expédition, ne désigne
+> **aucune faute** de transporteur et ne conclut à **aucune fraude**. Une alerte signifie
+> « commande à examiner », rien de plus.
+
+### Trois règles qui traversent tout le projet
+
+1. **Une commande = une ligne = un événement.** Les articles sont agrégés par `order_id`
+   *avant* toute jointure : aucun volume ni montant n'est multiplié.
+2. **Retard ≠ anomalie.** Le retard vient de la date promise (indicateur métier) ; l'alerte
+   vient du modèle. Aucun des deux ne sert d'étiquette à l'autre.
+3. **Natif ≠ injecté.** Les altérations artificielles servent uniquement à tester les
+   détecteurs ; elles n'entrent jamais dans l'export commercial ni dans Power BI.
+
+---
+
+## 2. Architecture
+
+```mermaid
+flowchart LR
+    subgraph HL["Hors ligne (scripts 01 à 05)"]
+        CSV["3 CSV Olist<br/>source/"] --> P01["01 Table commande<br/>agrégation + jointures"]
+        P01 --> P02["02 Découpage<br/>chronologique 60/20/20"]
+        P02 --> P03["03 Règle statistique<br/>(apprentissage)"]
+        P02 --> P04["04 Isolation Forest<br/>(apprentissage)"]
+        P03 --> P05["05 Seuils<br/>(validation)"]
+        P04 --> P05
+        P05 --> MOD[("models/")]
+    end
+
+    subgraph FLUX["Flux automatique (scripts 06 et 07)"]
+        PUB["06 Publisher<br/>rejeu par date de livraison"] -- "MQTT · business/livraisons<br/>QoS 1 · port 1884" --> BRK(("Mosquitto"))
+        BRK --> SUB["07 Subscriber<br/>par lots de 5 s"]
+        SUB --> BR["Bronze<br/>JSONL brut"]
+        SUB --> SI["Silver<br/>Parquet typé, dédoublonné"]
+        SUB --> GO["Gold<br/>Parquet scores + décisions"]
+    end
+
+    P02 --> PUB
+    MOD --> SUB
+    GO --> EXP["08 Export Gold<br/>CSV en étoile"]
+    EXP --> PBI["Power BI Desktop<br/>2 pages · Actualiser"]
+```
+
+- **Hors ligne** : préparation, découpage, entraînement et calibration tournent une seule fois.
+- **En ligne** : une fois lancé, le subscriber reçoit, contrôle, score et écrit **sans
+  intervention**. Il ne lit jamais les CSV sources : il ne connaît que les messages reçus
+  et les artefacts de `models/`.
+- **Restitution** : Power BI importe un instantané des exports ; après un nouveau lot, il faut
+  cliquer sur **Actualiser**.
+
+### Le Data Lake local
+
+| Couche | Format | Contenu | Usage |
+| --- | --- | --- | --- |
+| **Bronze** | JSONL | Messages bruts tels que reçus + métadonnées de réception ; doublons conservés ; rejets motivés à part | Rejouer et vérifier la collecte |
+| **Silver** | Parquet | Une ligne contrôlée et typée par `event_id`, variables calculées, statut et motif de qualité | Préparer le modèle et les calculs |
+| **Gold** | Parquet + CSV | Scores, seuils, décisions des deux méthodes ; exports en étoile pour Power BI | Analyser les alertes et l'activité |
+
+Chaque couche est partitionnée par `scenario` (`natif` / `injecte`) et par `run_id`, ce qui
+garantit la traçabilité d'une commande de Bronze jusqu'au rapport.
+
+---
+
+## 3. Données
+
+**Brazilian E-Commerce Public Dataset by Olist** — environ 100 000 commandes réelles anonymisées
+passées sur des places de marché brésiliennes entre 2016 et 2018.
+Source : <https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce> · licence **CC BY-NC-SA 4.0**.
+
+| Fichier | Colonnes utilisées | Rôle |
+| --- | --- | --- |
+| `olist_orders_dataset.csv` | `order_id`, `customer_id`, `order_status`, `order_purchase_timestamp`, `order_delivered_customer_date`, `order_estimated_delivery_date` | Commandes et dates |
+| `olist_order_items_dataset.csv` | `order_id`, `order_item_id`, `price`, `freight_value` | Articles, agrégés par commande |
+| `olist_customers_dataset.csv` | `customer_id`, `customer_state` | Région client |
+
+- **Périmètre** : commandes au statut `delivered` avec une date de livraison client. Les
+  commandes livrées sans date sont tracées dans `quality/hors_rejeu.csv`, hors rejeu.
+- **Découpage chronologique** par jour de livraison : ~60 % apprentissage, ~20 % validation,
+  ~20 % test. Références et modèle sont ajustés sur l'apprentissage, les seuils sur la
+  validation ; le test ne sert qu'au bilan final.
+- Les CSV ne sont **pas versionnés** : les déposer dans `source/` (voir `source/README.md`).
+- Unité monétaire : celle de la source, sans conversion. *Articles + fret* n'est ni une marge
+  ni le chiffre d'affaires d'Olist.
+
+Le détail des champs, types, effectifs et taux de valeurs manquantes est consigné dans
+[`docs/dictionnaire_donnees.md`](docs/dictionnaire_donnees.md).
+
+---
+
+## 4. Détection des commandes atypiques
+
+Deux méthodes comparées sur le **même périmètre** (commandes éligibles) :
+
+| | Règle statistique | Isolation Forest |
+| --- | --- | --- |
+| Variables | Durée achat → livraison ; ratio fret / valeur des articles | Valeur des articles, fret, nombre d'articles, ratio de fret, durée |
+| Contexte | Références par région si l'effectif suffit, sinon repli global | Profil multivarié de toutes les commandes éligibles |
+| Ajustement | Apprentissage | Apprentissage, graine fixée |
+| Seuil | Validation, ~2 % de commandes signalées | Validation, ~2 % de commandes signalées |
+
+- Les deux scores **augmentent** avec le caractère inhabituel. Décision : `score > seuil`.
+- Une fois calibrés, **les seuils sont figés** avant toute lecture du test.
+- Une commande **non éligible** (dates inexploitables, montants incohérents, sans article)
+  est conservée avec un **score vide et un motif** : non évaluée ne veut pas dire normale.
+- Un seul modèle alimente l'export Power BI ; l'autre reste dans `comparaison_methodes.csv`.
+
+### Évaluation sans étiquette
+
+La base ne fournit **aucune étiquette d'anomalie** : pas de F1-score ni de précision. L'évaluation
+repose sur :
+
+| Indicateur | Lecture |
+| --- | --- |
+| Part des altérations signalées (fret × 5 ou livraison + 15 jours sur ~1 % du test) | Sensibilité aux scénarios artificiels, par type et par méthode |
+| Taux de signalement natif | Charge d'examen réelle face à la cible de 2 % |
+| Accord des détecteurs | Commandes signalées par les deux, une seule, aucune |
+| Croisement alerte × retard observé | Analyse descriptive ; le retard n'est pas un label |
+| Examen de 20 cas (10 très signalés, 10 tirés au hasard) | Classement justifiable / suspect / incertain, exploratoire |
+
+---
+
+## 5. Outils
+
+| Besoin | Outil |
+| --- | --- |
+| Développement et communication | Python, Paho MQTT |
+| Broker de messages | Eclipse Mosquitto (port **1884**) |
+| Préparation et stockage | Pandas, NumPy, openpyxl, PyArrow ; JSONL et Parquet |
+| Détection | scikit-learn, joblib |
+| Business Intelligence | Power BI Desktop (usage local, Windows) |
+
+Aucun service cloud, aucune base de données, aucun capteur physique. Les versions exactes
+sont figées dans [`requirements.txt`](requirements.txt).
+
+---
+
+## 6. Installation
+
+Prérequis : Windows (pour Power BI Desktop), Python 3, [Mosquitto](https://mosquitto.org/download/)
+avec `mosquitto_pub` / `mosquitto_sub`, [Power BI Desktop](https://learn.microsoft.com/fr-fr/power-bi/fundamentals/desktop-get-the-desktop).
+
+```powershell
+# 1. Environnement Python isolé (pas besoin de l'activer)
+python -m venv env
+.\env\Scripts\python.exe -m pip install -r requirements.txt
+
+# 2. Configuration locale : copier l'exemple puis adapter les chemins si besoin
+Copy-Item config\config.example.json config\config.json
+
+# 3. Déposer les trois CSV Olist dans source\
+```
+
+> Sous Linux ou macOS : `python3 -m venv env` puis remplacer `.\env\Scripts\python.exe`
+> par `env/bin/python`.
+
+### Premier essai MQTT
+
+Trois terminaux PowerShell, placés dans le dossier d'installation de Mosquitto :
+
+```powershell
+cd "C:\Program Files\mosquitto"
+.\mosquitto.exe -p 1884 -v                                                # terminal 1 : broker
+.\mosquitto_sub.exe -h 127.0.0.1 -p 1884 -t business/test -v              # terminal 2 : réception
+.\mosquitto_pub.exe -h 127.0.0.1 -p 1884 -t business/test -m "bonjour"    # terminal 3 : publication
+```
+
+Le terminal de réception doit afficher `business/test bonjour`.
+
+| Problème | Contrôle |
+| --- | --- |
+| Commande introuvable | Vérifier le dossier et les exécutables installés |
+| Connexion refusée | Vérifier que le broker tourne sur le bon port |
+| Aucun message reçu | Comparer les topics ; s'abonner avant de publier |
+| Port occupé | Choisir un port libre et le modifier partout (dans `config.json`) |
+
+---
+
+## 7. Ordre de lancement
+
+Tous les scripts lisent `config/config.json` ; aucun chemin, port, topic, graine ou seuil
+n'est codé en dur.
+
+```powershell
+# Hors ligne, une seule fois
+.\env\Scripts\python.exe scripts\01_prepare_orders.py --config config\config.json
+.\env\Scripts\python.exe scripts\02_split_periods.py --config config\config.json
+.\env\Scripts\python.exe scripts\03_fit_stat_rule.py --config config\config.json
+.\env\Scripts\python.exe scripts\04_fit_iforest.py --config config\config.json
+.\env\Scripts\python.exe scripts\05_calibrate_thresholds.py --config config\config.json
+
+# Flux : terminal 1 = broker (voir ci-dessus), terminal 2 = subscriber, terminal 3 = publisher
+.\env\Scripts\python.exe scripts\07_subscriber.py --config config\config.json
+.\env\Scripts\python.exe scripts\06_publisher.py --config config\config.json --scenario natif --run-id <run_id>
+
+# Exports Power BI et contrôles
+.\env\Scripts\python.exe scripts\08_export_gold.py --config config\config.json --run-id <run_id>
+.\env\Scripts\python.exe scripts\run_checks.py --config config\config.json
+```
+
+Évaluation (scénario injecté, mesures du pipeline) :
+
+```powershell
+.\env\Scripts\python.exe scripts\09_inject_alterations.py --config config\config.json
+.\env\Scripts\python.exe scripts\06_publisher.py --config config\config.json --scenario injecte --run-id <run_id_injecte> --input <copie_alteree>
+.\env\Scripts\python.exe scripts\10_evaluate.py --config config\config.json
+.\env\Scripts\python.exe scripts\11_measure_pipeline.py --config config\config.json --run-id <run_id>
+```
+
+> Cette section est tenue à jour au fil de l'écriture des scripts (voir l'état d'avancement).
+
+---
+
+## 8. Organisation du dépôt
+
+```
+.
+├── README.md                    ce fichier
+├── requirements.txt             versions figées
+├── config/
+│   └── config.example.json      paramètres (copier en config.json, non versionné)
+├── source/                      3 CSV Olist, jamais modifiés, non versionnés
+├── work/                        tables intermédiaires hors ligne (non versionné)
+├── scripts/
+│   ├── 01_prepare_orders.py     agrégation des articles + jointures → table commande
+│   ├── 02_split_periods.py      découpage 60/20/20 + manifeste des périodes
+│   ├── 03_fit_stat_rule.py      références statistiques par région
+│   ├── 04_fit_iforest.py        Isolation Forest
+│   ├── 05_calibrate_thresholds.py  seuils des deux méthodes sur validation
+│   ├── 06_publisher.py          rejeu MQTT dans l'ordre des dates de livraison
+│   ├── 07_subscriber.py         réception → Bronze → Silver → détection → Gold
+│   ├── 08_export_gold.py        exports CSV pour Power BI + comparaison des méthodes
+│   ├── 09_inject_alterations.py copie altérée du test + référence des injections
+│   ├── 10_evaluate.py           sensibilité, charge, accord, croisement avec le retard
+│   ├── 11_measure_pipeline.py   débit, latence médiane et 95e percentile
+│   ├── run_checks.py            contrôles transverses automatiques
+│   ├── make_archive.py          archive ZIP de remise
+│   └── common/                  config, features, quality, detectors, lake_io
+├── datalake/                    bronze/ silver/ gold/ (non versionné, sauf exports)
+├── models/                      règle statistique, Isolation Forest, seuils, manifeste
+├── quality/                     commandes hors rejeu, contrôles de jointure
+├── reference/                   référence séparée des injections
+├── samples/                     échantillon de chaque couche
+├── results/                     évaluation, cas examinés, mesures du pipeline
+├── docs/                        dictionnaire, conventions de calcul, mesures DAX, journal
+├── powerbi/                     rapport.pbix
+└── rapport/                     rapport final PDF (6 à 8 pages hors annexes)
+```
+
+---
+
+## 9. Power BI
+
+Modèle en étoile alimenté par les exports de `datalake/gold/export/` :
+
+- **FactCommandes** — une ligne par commande livrée du `run_id` natif retenu, modèle retenu ;
+- **DimDateLivraison** — un jour par ligne (année, trimestre, mois, année-mois) ;
+- **DimRegion** — un `customer_state` par ligne.
+
+Deux pages, avec segments *période de livraison* et *région* :
+
+| Page | Question métier |
+| --- | --- |
+| **Qualité de service** | Où le service se dégrade-t-il ? Volumes, délais, ponctualité par période et région |
+| **Frais et commandes à examiner** | Quels cas analyser en priorité ? Fret, ratio de fret, exclusions, alertes, liste détaillée |
+
+Trois dénominateurs à ne jamais confondre : **commandes livrées** (volumes), **commandes avec
+dates réelle et estimée valides** (ponctualité), **commandes effectivement évaluées** (alertes).
+Les définitions des mesures sont dans [`docs/mesures_dax.md`](docs/mesures_dax.md).
+
+---
+
+## 10. État d'avancement
+
+| Semaine | Tâche | État |
+| --- | --- | --- |
+| 1 | Mise en place du dépôt, arborescence, configuration, README | ✅ |
+| 1 | Test Mosquitto `business/test` | ⬜ |
+| 1 | Dictionnaire des trois sources | ⬜ |
+| 1 | `01_prepare_orders.py` + contrôles de jointure | ⬜ |
+| 1 | `02_split_periods.py` + manifeste des périodes | ⬜ |
+| 1 | `common/features.py` + conventions de calcul | ⬜ |
+| 2 | `common/quality.py`, publisher, subscriber (Bronze, Silver) | ⬜ |
+| 2 | Tests doublon et message invalide ; `03_fit_stat_rule.py` | ⬜ |
+| 3 | Isolation Forest, seuils figés, détection et Gold | ⬜ |
+| 3 | Export Gold, injections, évaluation, mesures du pipeline, `run_checks.py` | ⬜ |
+| 4 | Power BI, échantillons, README final, archive ZIP, répétition de la démo | ⬜ |
+
+### Décisions en attente
+
+| Point ouvert | Clé de configuration |
+| --- | --- |
+| Périmètre du rejeu natif pour Power BI (tout l'historique ou test seul) | — |
+| Lot de démonstration (date de coupure, même `run_id`) | `export.run_id` |
+| Mesure de dispersion et combinaison des écarts de la règle statistique | — |
+| Effectif minimal par région avant repli global | `detection.min_region_count` |
+| Transformations et hyperparamètres d'Isolation Forest | — |
+| Modèle retenu pour l'export principal | `detection.retained_model` |
+| Répartition des deux types d'altération injectée | — |
+
+Chaque décision est consignée dans [`docs/journal.md`](docs/journal.md).
+
+---
+
+## 11. Limites connues
+
+- Périodes partielles (2016–2018) et sélection des seules commandes livrées : la
+  généralisation des conclusions est limitée.
+- Aucune étiquette d'anomalie : la cible de 2 % est une **charge d'examen**, pas un taux réel.
+- Une commande native non signalée n'est pas une commande certifiée normale.
+- Les dates finales servent au diagnostic après livraison ; les présenter comme connues
+  à la commande créerait une fuite pour une tâche de prévision.
+
+---
+
+## 12. Sources
+
+- Données : Olist, *Brazilian E-Commerce Public Dataset by Olist*, Kaggle, licence CC BY-NC-SA 4.0 —
+  <https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce>
+- Mosquitto : <https://mosquitto.org/download/>
+- Paho MQTT pour Python : <https://eclipse.dev/paho/clients/python/docs/>
+- Isolation Forest : <https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.IsolationForest.html>
+- Power BI Desktop : <https://learn.microsoft.com/fr-fr/power-bi/fundamentals/desktop-get-the-desktop>
+- Modèle en étoile : <https://learn.microsoft.com/fr-fr/power-bi/guidance/star-schema>

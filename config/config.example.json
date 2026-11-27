@@ -1,0 +1,49 @@
+{
+  "paths": {
+    "source": "source",
+    "work": "work",
+    "datalake": "datalake",
+    "models": "models",
+    "quality": "quality",
+    "reference": "reference",
+    "results": "results",
+    "samples": "samples"
+  },
+  "source_files": {
+    "orders": "olist_orders_dataset.csv",
+    "order_items": "olist_order_items_dataset.csv",
+    "customers": "olist_customers_dataset.csv"
+  },
+  "mqtt": {
+    "host": "127.0.0.1",
+    "port": 1884,
+    "topic": "business/livraisons",
+    "qos": 1,
+    "subscriber_client_id": "subscriber_livraisons"
+  },
+  "replay": {
+    "rate_per_second": 200
+  },
+  "lake": {
+    "batch_seconds": 5
+  },
+  "split": {
+    "train": 0.6,
+    "validation": 0.2,
+    "test": 0.2
+  },
+  "detection": {
+    "alert_budget": 0.02,
+    "min_region_count": null,
+    "retained_model": null
+  },
+  "seed": 42,
+  "export": {
+    "run_id": null
+  },
+  "injection": {
+    "share": 0.01,
+    "freight_factor": 5,
+    "delay_days": 15
+  }
+}
