@@ -14,7 +14,7 @@ REQUIRED_KEYS = {
     "replay": ["rate_per_second"],
     "lake": ["batch_seconds"],
     "split": ["train", "validation", "test"],
-    "detection": ["alert_budget", "min_region_count", "retained_model"],
+    "detection": ["alert_budget", "min_region_count", "iforest", "retained_model"],
     "export": ["run_id"],
     "injection": ["share", "freight_factor", "delay_days"],
 }

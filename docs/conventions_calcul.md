@@ -53,5 +53,15 @@ commande non éligible a un score **vide**, jamais 0.
 
 ### Isolation Forest (`score_iforest`)
 
-À compléter avec le script 04 : préciser la conversion appliquée au score renvoyé par
-scikit-learn pour qu'il augmente avec le caractère inhabituel.
+- Variables (`models/features.json`) : `items_price_sum`, `freight_sum`, `freight_ratio`
+  transformées par log1p(x) = log(1 + x) ; `delivery_days` brute. `n_items` n'est pas utilisé
+  par le modèle.
+- Transformations appliquées par `model_matrix()` dans `common/features.py`, à l'entraînement
+  comme dans le subscriber.
+- Entraînement sur les commandes éligibles d'apprentissage : 200 arbres, 256 commandes par
+  arbre, `random_state` = `seed`.
+- Sens du score : la documentation de scikit-learn 1.9.1 indique que `score_samples` renvoie
+  l'opposé du score d'anomalie de l'article d'origine, « plus il est bas, plus c'est
+  anormal ». Le projet utilise **`score_iforest = −score_samples(X)`**, qui augmente avec le
+  caractère inhabituel (entre 0 et 1).
+- Calcul unique : `common/detectors.py`, fonction `iforest_scores()`.

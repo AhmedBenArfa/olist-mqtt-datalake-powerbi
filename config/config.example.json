@@ -35,6 +35,21 @@
   "detection": {
     "alert_budget": 0.02,
     "min_region_count": 30,
+    "iforest": {
+      "variables": [
+        "items_price_sum",
+        "freight_sum",
+        "freight_ratio",
+        "delivery_days"
+      ],
+      "log1p_variables": [
+        "items_price_sum",
+        "freight_sum",
+        "freight_ratio"
+      ],
+      "n_estimators": 200,
+      "max_samples": 256
+    },
     "retained_model": null
   },
   "seed": 42,

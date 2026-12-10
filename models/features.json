@@ -1,0 +1,34 @@
+{
+  "methode": "Isolation Forest (scikit-learn)",
+  "version_scikit_learn": "1.9.1",
+  "periode": "apprentissage",
+  "variables": [
+    "items_price_sum",
+    "freight_sum",
+    "freight_ratio",
+    "delivery_days"
+  ],
+  "transformations": {
+    "items_price_sum": "log1p",
+    "freight_sum": "log1p",
+    "freight_ratio": "log1p",
+    "delivery_days": "aucune"
+  },
+  "hyperparametres": {
+    "n_estimators": 200,
+    "max_samples": 256,
+    "contamination": "auto",
+    "random_state": 42
+  },
+  "sens_du_score": "score_iforest = -score_samples(X) ; scikit-learn renvoie l'oppose du score d'anomalie de l'article d'origine (plus il est bas, plus c'est anormal) : l'oppose augmente donc avec le caractere inhabituel ; score vide si la commande n'est pas eligible",
+  "effectif_apprentissage": 57917,
+  "controles": {
+    "uniquement_apprentissage": true,
+    "uniquement_eligibles": true,
+    "variables_finies": true,
+    "score_present_pour_chaque_eligible": true,
+    "deux_entrainements_memes_scores": true,
+    "modele_relu_memes_scores": true,
+    "score_plus_eleve_pour_commande_extreme": true
+  }
+}

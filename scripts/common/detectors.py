@@ -9,13 +9,18 @@ un score ; les autres gardent un score vide, jamais 0 (non évaluée ≠ normale
 
 Méthode statistique : pour chaque variable, écart robuste à la référence de la
 région du client (médiane et écart absolu médian appris sur l'apprentissage).
+
+Isolation Forest : profil conjoint de la valeur, du fret, du ratio de fret et de
+la durée ; score = opposé de `score_samples` de scikit-learn.
 """
 
 import json
 
+import joblib
 import numpy as np
 import pandas as pd
 
+from common.features import model_matrix
 from common.quality import STATUS_OK
 
 # Facteur qui rend l'écart absolu médian comparable à un écart-type
@@ -88,3 +93,34 @@ def stat_deviations(frame, rule):
     largest = result[[f"ecart_{variable}" for variable in STAT_VARIABLES]].max(axis=1, skipna=False)
     result["score_stat"] = np.maximum(largest, 0.0).where(eligible)
     return result
+
+
+def load_iforest(model_path, features_path):
+    """Lit le modèle Isolation Forest et la description de ses variables.
+
+    Entrée : chemins de models/iforest.joblib et models/features.json.
+    Sortie : couple (modèle entraîné, description des variables).
+    """
+    with open(features_path, encoding="utf-8") as handle:
+        spec = json.load(handle)
+    return joblib.load(model_path), spec
+
+
+def iforest_scores(frame, model, spec):
+    """Calcule le score Isolation Forest de chaque commande éligible.
+
+    Entrée : DataFrame avec quality_status et les variables de `spec` ;
+    modèle entraîné ; description des variables.
+    Sortie : Series score_iforest (même index), vide pour une commande non éligible.
+    Règle : scikit-learn renvoie avec `score_samples` l'opposé du score
+    d'anomalie de l'article d'origine (« plus il est bas, plus c'est anormal ») ;
+    on prend son opposé pour que le score AUGMENTE avec le caractère inhabituel.
+    Il est compris entre 0 et 1 : proche de 1 pour une commande isolée en très
+    peu de coupes, en dessous de 0,5 pour une commande ordinaire.
+    """
+    eligible = frame["quality_status"] == STATUS_OK
+    scores = pd.Series(np.nan, index=frame.index, name="score_iforest", dtype="float64")
+    if eligible.any():
+        matrix = model_matrix(frame.loc[eligible], spec)
+        scores.loc[eligible] = -model.score_samples(matrix)
+    return scores

@@ -115,7 +115,7 @@ Deux méthodes comparées sur le **même périmètre** (commandes éligibles) :
 
 | | Règle statistique | Isolation Forest |
 | --- | --- | --- |
-| Variables | Durée achat → livraison ; ratio fret / valeur des articles | Valeur des articles, fret, nombre d'articles, ratio de fret, durée |
+| Variables | Durée achat → livraison ; ratio fret / valeur des articles | Valeur des articles, fret, ratio de fret (logarithme) ; durée |
 | Contexte | Références par région (au moins 30 commandes d'apprentissage), sinon repli global | Profil multivarié de toutes les commandes éligibles |
 | Ajustement | Apprentissage | Apprentissage, graine fixée |
 | Seuil | Validation, ~2 % de commandes signalées | Validation, ~2 % de commandes signalées |
@@ -323,7 +323,8 @@ Les définitions des mesures sont dans [`docs/mesures_dax.md`](docs/mesures_dax.
 | 2 | `common/quality.py`, publisher, subscriber (Bronze, Silver) | ✅ |
 | 2 | Tests parcours, doublon, message invalide, coupure | ✅ |
 | 2 | `03_fit_stat_rule.py` + `common/detectors.py` (règle statistique) | ✅ |
-| 3 | Isolation Forest, seuils figés, détection et Gold | ⬜ |
+| 3 | `04_fit_iforest.py` (Isolation Forest) | ✅ |
+| 3 | Seuils figés, détection dans le subscriber et Gold | ⬜ |
 | 3 | Export Gold, injections, évaluation, mesures du pipeline, `run_checks.py` | ⬜ |
 | 4 | Power BI, échantillons, README final, archive ZIP, répétition de la démo | ⬜ |
 
@@ -333,12 +334,12 @@ Les définitions des mesures sont dans [`docs/mesures_dax.md`](docs/mesures_dax.
 | --- | --- |
 | Périmètre du rejeu natif pour Power BI (tout l'historique ou test seul) | — |
 | Lot de démonstration (date de coupure, même `run_id`) | `export.run_id` |
-| Transformations et hyperparamètres d'Isolation Forest | — |
 | Modèle retenu pour l'export principal | `detection.retained_model` |
 | Répartition des deux types d'altération injectée | — |
 
 Décisions déjà prises : médiane et écart absolu médian pour la règle statistique ;
-30 commandes minimum par région avant repli global (`detection.min_region_count`).
+30 commandes minimum par région avant repli global (`detection.min_region_count`) ;
+Isolation Forest sur valeur, fret et ratio (logarithme) et durée, sans `n_items` (`detection.iforest`).
 Chaque décision est consignée dans [`docs/journal.md`](docs/journal.md).
 
 ---

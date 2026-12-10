@@ -6,6 +6,7 @@ la même commande donne toujours les mêmes valeurs. Elles travaillent sur des
 colonnes pandas entières (une Series = une colonne).
 """
 
+import numpy as np
 import pandas as pd
 
 SECONDS_PER_DAY = 86_400
@@ -86,3 +87,28 @@ def add_delivery_features(orders):
     result["is_late"] = is_late(result["delivered_date"], result["estimated_date"])
     result["late_days"] = late_days(result["delivered_date"], result["estimated_date"])
     return result
+
+
+# Transformations autorisées pour les variables du modèle (nom écrit dans models/features.json)
+TRANSFORMS = {
+    "aucune": lambda values: values,
+    "log1p": np.log1p,
+}
+
+
+def model_matrix(orders, spec):
+    """Construit le tableau de variables donné à Isolation Forest.
+
+    Entrée : DataFrame de commandes avec les variables calculées ; description
+    du modèle lue dans models/features.json (`variables`, `transformations`).
+    Sortie : DataFrame de réels, une colonne par variable, dans l'ordre de `variables`.
+    Règle : les mêmes transformations sont appliquées à l'entraînement et dans
+    le subscriber. log1p(x) = log(1 + x) resserre les très grandes valeurs
+    (montants de 2 à plus de 13 000) tout en gardant l'ordre des commandes, et
+    reste défini pour un fret nul.
+    """
+    matrix = pd.DataFrame(index=orders.index)
+    for variable in spec["variables"]:
+        transform = TRANSFORMS[spec["transformations"][variable]]
+        matrix[variable] = transform(orders[variable].astype("float64"))
+    return matrix
