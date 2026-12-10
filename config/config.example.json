@@ -50,6 +50,7 @@
       "n_estimators": 200,
       "max_samples": 256
     },
+    "model_version": "v1",
     "retained_model": null
   },
   "seed": 42,

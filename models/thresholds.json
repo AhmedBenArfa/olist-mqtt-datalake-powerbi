@@ -1,0 +1,38 @@
+{
+  "model_version": "v1",
+  "date_calibration_utc": "2026-12-10T18:36:34+00:00",
+  "periode": "validation",
+  "budget_alertes": 0.02,
+  "regle_de_decision": "commande signalee si score > seuil (inegalite stricte)",
+  "seuils": {
+    "stat": 7.046007174314888,
+    "iforest": 0.6399419599775905
+  },
+  "commandes_validation_eligibles": 19168,
+  "commandes_signalees_validation": {
+    "stat": 384,
+    "iforest": 384
+  },
+  "part_signalee_validation": {
+    "stat": 0.020033,
+    "iforest": 0.020033
+  },
+  "accord_methodes_validation": {
+    "deux_methodes": 128,
+    "regle_statistique_seule": 256,
+    "isolation_forest_seul": 256,
+    "aucune": 18528
+  },
+  "graine": 42,
+  "empreintes_modeles": {
+    "stat_rule.json": "f68b436c71226af57040eb7e12d0f8c1732aac0b9f1075a84a589879c9b4c73d",
+    "iforest.joblib": "d5898454399d20972ffeb3d76ba0516d2bafc0a50eeb511e76058802f00bb245",
+    "features.json": "d34f54abe3e3ad56fb57bc7c25c746d68fecff8c1b44bc02cd828c339e325bb3"
+  },
+  "controles": {
+    "uniquement_validation": true,
+    "scores_presents_pour_chaque_eligible": true,
+    "part_signalee_proche_du_budget": true,
+    "accord_coherent": true
+  }
+}

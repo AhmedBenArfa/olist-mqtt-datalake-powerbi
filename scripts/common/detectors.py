@@ -12,8 +12,12 @@ région du client (médiane et écart absolu médian appris sur l'apprentissage)
 
 Isolation Forest : profil conjoint de la valeur, du fret, du ratio de fret et de
 la durée ; score = opposé de `score_samples` de scikit-learn.
+
+Décision : une commande évaluée est signalée si son score est STRICTEMENT
+supérieur au seuil figé de la méthode (models/thresholds.json).
 """
 
+import hashlib
 import json
 
 import joblib
@@ -124,3 +128,96 @@ def iforest_scores(frame, model, spec):
         matrix = model_matrix(frame.loc[eligible], spec)
         scores.loc[eligible] = -model.score_samples(matrix)
     return scores
+
+
+# Fichiers de modèles dont l'empreinte est enregistrée avec les seuils figés
+MODEL_FILES = ["stat_rule.json", "iforest.joblib", "features.json"]
+METHODS = ["stat", "iforest"]
+DETECTION_COLUMNS = [
+    "score_stat",
+    "flag_stat",
+    "threshold_stat",
+    "score_iforest",
+    "flag_iforest",
+    "threshold_iforest",
+    "model_version",
+    "evaluated",
+    "decided_at",
+]
+
+
+def file_sha256(path):
+    """Empreinte SHA-256 d'un fichier (sert à prouver qu'un modèle n'a pas changé)."""
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for block in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def model_fingerprints(models_dir):
+    """Empreintes des trois fichiers de modèles.
+
+    Entrée : dossier models/.
+    Sortie : dictionnaire {nom du fichier: empreinte SHA-256}.
+    """
+    return {name: file_sha256(models_dir / name) for name in MODEL_FILES}
+
+
+def score_both(frame, rule, model, spec):
+    """Calcule les scores des deux méthodes.
+
+    Entrée : DataFrame Silver ; règle statistique ; modèle Isolation Forest et sa description.
+    Sortie : DataFrame (même index) avec score_stat et score_iforest, vides si non éligible.
+    """
+    return pd.DataFrame({
+        "score_stat": stat_deviations(frame, rule)["score_stat"],
+        "score_iforest": iforest_scores(frame, model, spec),
+    })
+
+
+def load_detectors(models_dir):
+    """Charge la règle, le modèle, sa description et les seuils figés.
+
+    Entrée : dossier models/.
+    Sortie : dictionnaire {rule, model, spec, thresholds}.
+    Règle : refuse de démarrer si un fichier de modèle a changé depuis le gel des
+    seuils (empreinte différente) : un seuil n'a de sens qu'avec le modèle sur
+    lequel il a été calibré.
+    """
+    thresholds_path = models_dir / "thresholds.json"
+    if not thresholds_path.is_file():
+        raise FileNotFoundError(f"Seuils absents : {thresholds_path}. Lancer 05_calibrate_thresholds.py.")
+    with open(thresholds_path, encoding="utf-8") as handle:
+        thresholds = json.load(handle)
+    current = model_fingerprints(models_dir)
+    changed = [name for name, digest in current.items() if thresholds["empreintes_modeles"].get(name) != digest]
+    if changed:
+        raise RuntimeError(f"Modèles modifiés depuis le gel des seuils : {changed}")
+    model, spec = load_iforest(models_dir / "iforest.joblib", models_dir / "features.json")
+    rule = load_stat_rule(models_dir / "stat_rule.json")
+    return {"rule": rule, "model": model, "spec": spec, "thresholds": thresholds}
+
+
+def score_and_decide(silver, detectors, decided_at):
+    """Ajoute à des lignes Silver les scores, décisions et seuils des deux méthodes.
+
+    Entrée : DataFrame Silver ; détecteurs chargés ; heure UTC de la décision.
+    Sortie : DataFrame Gold (colonnes Silver + DETECTION_COLUMNS).
+    Règle : evaluated = 1 pour une commande éligible, 0 sinon. Pour une commande
+    non évaluée, scores et décisions restent vides (jamais 0). Décision :
+    flag = 1 si score > seuil, 0 sinon.
+    """
+    gold = silver.copy()
+    scores = score_both(silver, detectors["rule"], detectors["model"], detectors["spec"])
+    evaluated = silver["quality_status"] == STATUS_OK
+    for method in METHODS:
+        threshold = detectors["thresholds"]["seuils"][method]
+        score = scores[f"score_{method}"]
+        gold[f"score_{method}"] = score
+        gold[f"flag_{method}"] = (score > threshold).astype("Int64").where(evaluated)
+        gold[f"threshold_{method}"] = threshold
+    gold["model_version"] = detectors["thresholds"]["model_version"]
+    gold["evaluated"] = evaluated.astype("Int64")
+    gold["decided_at"] = pd.Timestamp(decided_at)
+    return gold

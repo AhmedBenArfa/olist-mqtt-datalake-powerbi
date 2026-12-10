@@ -65,3 +65,13 @@ commande non éligible a un score **vide**, jamais 0.
   anormal ». Le projet utilise **`score_iforest = −score_samples(X)`**, qui augmente avec le
   caractère inhabituel (entre 0 et 1).
 - Calcul unique : `common/detectors.py`, fonction `iforest_scores()`.
+
+### Seuils (`models/thresholds.json`)
+
+- Seuil de chaque méthode = quantile (1 − `detection.alert_budget`) des scores des commandes
+  éligibles de **validation** (interpolation linéaire). Décision : signalée si
+  `score > seuil` (inégalité stricte).
+- Version `v1` : règle statistique 7,046007 ; Isolation Forest 0,639942 (2,00 % des commandes
+  de validation signalées par chaque méthode).
+- Seuils figés : empreintes SHA-256 des trois fichiers de modèles enregistrées ; toute
+  recalibration exige une nouvelle `detection.model_version`.
