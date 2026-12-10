@@ -37,6 +37,21 @@ période. Résultat dans `models/manifest_periodes.json`.
 
 ## Sens des scores
 
-À compléter lors de l'écriture des scripts 03 et 04 : les deux scores doivent **augmenter**
-avec le caractère inhabituel ; préciser ici la conversion appliquée au score renvoyé par
-scikit-learn.
+Les deux scores **augmentent** avec le caractère inhabituel. Décision : `score > seuil`. Une
+commande non éligible a un score **vide**, jamais 0.
+
+### Règle statistique (`score_stat`)
+
+- Références apprises sur les commandes éligibles d'apprentissage : médiane et écart absolu
+  médian (médiane des |valeur − médiane|) de `delivery_days` et de `freight_ratio`, par
+  `customer_state`.
+- Référence globale si la région a moins de `detection.min_region_count` (30) commandes, si
+  sa dispersion est nulle, si la région est absente ou inconnue à l'apprentissage.
+- Écart = (valeur − médiane) / (1,4826 × écart absolu médian).
+- `score_stat` = max(écart durée, écart ratio, 0).
+- Calcul unique : `common/detectors.py`, fonction `stat_deviations()`.
+
+### Isolation Forest (`score_iforest`)
+
+À compléter avec le script 04 : préciser la conversion appliquée au score renvoyé par
+scikit-learn pour qu'il augmente avec le caractère inhabituel.

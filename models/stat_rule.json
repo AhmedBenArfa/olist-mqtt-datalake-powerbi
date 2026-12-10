@@ -1,0 +1,333 @@
+{
+  "methode": "mediane et ecart absolu median par region client",
+  "source": "work/orders_split.parquet",
+  "periode": "apprentissage",
+  "variables": [
+    "delivery_days",
+    "freight_ratio"
+  ],
+  "constante_ecart_absolu_median": 1.4826,
+  "min_region_count": 30,
+  "formule": "ecart = (valeur - mediane) / (1.4826 * ecart_absolu_median), pour delivery_days et freight_ratio, avec la reference de la region du client (reference globale si la region est en repli, absente ou inconnue) ; score_stat = max(ecart_delivery_days, ecart_freight_ratio, 0) ; score vide si la commande n'est pas eligible",
+  "effectifs": {
+    "commandes_apprentissage_eligibles": 57917,
+    "region_absente": 0,
+    "regions_avec_reference_propre": 26,
+    "regions_en_repli": 1
+  },
+  "reference_globale": {
+    "effectif": 57917,
+    "delivery_days": {
+      "mediane": 11.173715277777777,
+      "ecart_absolu_median": 4.172395833333333
+    },
+    "freight_ratio": {
+      "mediane": 0.2231824417009602,
+      "ecart_absolu_median": 0.10690112375864985
+    }
+  },
+  "references_regionales": {
+    "AC": {
+      "effectif": 62,
+      "delivery_days": {
+        "mediane": 18.605613425925924,
+        "ecart_absolu_median": 4.547621527777776
+      },
+      "freight_ratio": {
+        "mediane": 0.37929532353386874,
+        "ecart_absolu_median": 0.21418339742379935
+      }
+    },
+    "AL": {
+      "effectif": 251,
+      "delivery_days": {
+        "mediane": 23.450439814814814,
+        "ecart_absolu_median": 7.23884259259259
+      },
+      "freight_ratio": {
+        "mediane": 0.3145586897179254,
+        "ecart_absolu_median": 0.17197804455663507
+      }
+    },
+    "AM": {
+      "effectif": 88,
+      "delivery_days": {
+        "mediane": 25.916105324074074,
+        "ecart_absolu_median": 8.201950231481483
+      },
+      "freight_ratio": {
+        "mediane": 0.3648582538155359,
+        "ecart_absolu_median": 0.19055576984504863
+      }
+    },
+    "AP": {
+      "effectif": 41,
+      "delivery_days": {
+        "mediane": 24.051203703703703,
+        "ecart_absolu_median": 5.448819444444446
+      },
+      "freight_ratio": {
+        "mediane": 0.33013698630136984,
+        "ecart_absolu_median": 0.14038581681320184
+      }
+    },
+    "BA": {
+      "effectif": 1928,
+      "delivery_days": {
+        "mediane": 17.054427083333334,
+        "ecart_absolu_median": 4.6360069444444445
+      },
+      "freight_ratio": {
+        "mediane": 0.2815547122437073,
+        "ecart_absolu_median": 0.13326252048068277
+      }
+    },
+    "CE": {
+      "effectif": 769,
+      "delivery_days": {
+        "mediane": 18.20920138888889,
+        "ecart_absolu_median": 4.718738425925924
+      },
+      "freight_ratio": {
+        "mediane": 0.3234042553191489,
+        "ecart_absolu_median": 0.1664540386513984
+      }
+    },
+    "DF": {
+      "effectif": 1199,
+      "delivery_days": {
+        "mediane": 12.873460648148148,
+        "ecart_absolu_median": 3.9587615740740745
+      },
+      "freight_ratio": {
+        "mediane": 0.2394849785407725,
+        "ecart_absolu_median": 0.11389848010584402
+      }
+    },
+    "ES": {
+      "effectif": 1233,
+      "delivery_days": {
+        "mediane": 13.744479166666666,
+        "ecart_absolu_median": 4.145023148148148
+      },
+      "freight_ratio": {
+        "mediane": 0.24923076923076923,
+        "ecart_absolu_median": 0.10943092319535738
+      }
+    },
+    "GO": {
+      "effectif": 1212,
+      "delivery_days": {
+        "mediane": 14.459247685185186,
+        "ecart_absolu_median": 3.758263888888888
+      },
+      "freight_ratio": {
+        "mediane": 0.2450810071920096,
+        "ecart_absolu_median": 0.11693466572859496
+      }
+    },
+    "MA": {
+      "effectif": 468,
+      "delivery_days": {
+        "mediane": 19.206128472222222,
+        "ecart_absolu_median": 4.750486111111111
+      },
+      "freight_ratio": {
+        "mediane": 0.38288288288288286,
+        "ecart_absolu_median": 0.19270449403551426
+      }
+    },
+    "MG": {
+      "effectif": 6999,
+      "delivery_days": {
+        "mediane": 11.089305555555555,
+        "ecart_absolu_median": 3.152337962962962
+      },
+      "freight_ratio": {
+        "mediane": 0.23588244345283893,
+        "ecart_absolu_median": 0.10636474755839703
+      }
+    },
+    "MS": {
+      "effectif": 419,
+      "delivery_days": {
+        "mediane": 13.990717592592592,
+        "ecart_absolu_median": 3.8552546296296306
+      },
+      "freight_ratio": {
+        "mediane": 0.23356890459363955,
+        "ecart_absolu_median": 0.10623932360552199
+      }
+    },
+    "MT": {
+      "effectif": 553,
+      "delivery_days": {
+        "mediane": 16.952951388888888,
+        "ecart_absolu_median": 4.090555555555554
+      },
+      "freight_ratio": {
+        "mediane": 0.2676096585226461,
+        "ecart_absolu_median": 0.12812968984828121
+      }
+    },
+    "PA": {
+      "effectif": 602,
+      "delivery_days": {
+        "mediane": 20.989398148148148,
+        "ecart_absolu_median": 5.858969907407408
+      },
+      "freight_ratio": {
+        "mediane": 0.33742154744358066,
+        "ecart_absolu_median": 0.18792275173871115
+      }
+    },
+    "PB": {
+      "effectif": 314,
+      "delivery_days": {
+        "mediane": 19.01417824074074,
+        "ecart_absolu_median": 5.797309027777778
+      },
+      "freight_ratio": {
+        "mediane": 0.3539913580477102,
+        "ecart_absolu_median": 0.19674219825106354
+      }
+    },
+    "PE": {
+      "effectif": 952,
+      "delivery_days": {
+        "mediane": 16.83775462962963,
+        "ecart_absolu_median": 4.939230324074074
+      },
+      "freight_ratio": {
+        "mediane": 0.33127499038331587,
+        "ecart_absolu_median": 0.1662749903833159
+      }
+    },
+    "PI": {
+      "effectif": 295,
+      "delivery_days": {
+        "mediane": 16.30591435185185,
+        "ecart_absolu_median": 4.908680555555556
+      },
+      "freight_ratio": {
+        "mediane": 0.3342708919307456,
+        "ecart_absolu_median": 0.15658099693551855
+      }
+    },
+    "PR": {
+      "effectif": 2975,
+      "delivery_days": {
+        "mediane": 11.337615740740741,
+        "ecart_absolu_median": 3.3458564814814817
+      },
+      "freight_ratio": {
+        "mediane": 0.2461305007587253,
+        "ecart_absolu_median": 0.12161298824979035
+      }
+    },
+    "RJ": {
+      "effectif": 7563,
+      "delivery_days": {
+        "mediane": 12.618668981481482,
+        "ecart_absolu_median": 4.425532407407408
+      },
+      "freight_ratio": {
+        "mediane": 0.22916145181476844,
+        "ecart_absolu_median": 0.10680517076437811
+      }
+    },
+    "RN": {
+      "effectif": 301,
+      "delivery_days": {
+        "mediane": 17.052777777777777,
+        "ecart_absolu_median": 5.054363425925928
+      },
+      "freight_ratio": {
+        "mediane": 0.30457796852646635,
+        "ecart_absolu_median": 0.1467868038678318
+      }
+    },
+    "RO": {
+      "effectif": 166,
+      "delivery_days": {
+        "mediane": 17.643385416666668,
+        "ecart_absolu_median": 3.6566377314814797
+      },
+      "freight_ratio": {
+        "mediane": 0.3983364793998245,
+        "ecart_absolu_median": 0.19948104917900317
+      }
+    },
+    "RS": {
+      "effectif": 3333,
+      "delivery_days": {
+        "mediane": 14.042141203703704,
+        "ecart_absolu_median": 4.236192129629629
+      },
+      "freight_ratio": {
+        "mediane": 0.2482891735392174,
+        "ecart_absolu_median": 0.11243226934655418
+      }
+    },
+    "SC": {
+      "effectif": 2216,
+      "delivery_days": {
+        "mediane": 14.345758101851853,
+        "ecart_absolu_median": 4.542390046296298
+      },
+      "freight_ratio": {
+        "mediane": 0.2417005051321082,
+        "ecart_absolu_median": 0.11477961725504501
+      }
+    },
+    "SE": {
+      "effectif": 221,
+      "delivery_days": {
+        "mediane": 19.314282407407408,
+        "ecart_absolu_median": 4.724907407407407
+      },
+      "freight_ratio": {
+        "mediane": 0.34582132564841495,
+        "ecart_absolu_median": 0.17526132564841496
+      }
+    },
+    "SP": {
+      "effectif": 23575,
+      "delivery_days": {
+        "mediane": 8.029074074074074,
+        "ecart_absolu_median": 3.047893518518519
+      },
+      "freight_ratio": {
+        "mediane": 0.1868373674734947,
+        "ecart_absolu_median": 0.08566853630466352
+      }
+    },
+    "TO": {
+      "effectif": 161,
+      "delivery_days": {
+        "mediane": 16.016099537037036,
+        "ecart_absolu_median": 3.988842592592592
+      },
+      "freight_ratio": {
+        "mediane": 0.29825641025641025,
+        "ecart_absolu_median": 0.14159566425285786
+      }
+    }
+  },
+  "regions_en_repli": {
+    "RR": {
+      "effectif": 21,
+      "motif": "effectif_insuffisant (21 < 30)"
+    }
+  },
+  "controles": {
+    "uniquement_apprentissage": true,
+    "uniquement_eligibles": true,
+    "effectifs_coherents": true,
+    "effectif_minimal_respecte": true,
+    "dispersions_strictement_positives": true,
+    "score_present_pour_chaque_eligible": true,
+    "score_jamais_negatif": true,
+    "score_croissant_avec_la_duree": true
+  }
+}

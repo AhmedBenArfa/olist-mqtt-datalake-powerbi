@@ -34,7 +34,7 @@
   },
   "detection": {
     "alert_budget": 0.02,
-    "min_region_count": null,
+    "min_region_count": 30,
     "retained_model": null
   },
   "seed": 42,
