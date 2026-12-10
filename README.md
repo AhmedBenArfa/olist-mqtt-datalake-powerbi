@@ -325,7 +325,7 @@ Les définitions des mesures sont dans [`docs/mesures_dax.md`](docs/mesures_dax.
 | 2 | `03_fit_stat_rule.py` + `common/detectors.py` (règle statistique) | ✅ |
 | 3 | `04_fit_iforest.py` (Isolation Forest) | ✅ |
 | 3 | `05_calibrate_thresholds.py` : seuils figés (version `v1`) | ✅ |
-| 3 | Détection dans le subscriber et Gold | ⬜ |
+| 3 | Détection dans le subscriber, couche Gold, export en ligne | ✅ |
 | 3 | Export Gold, injections, évaluation, mesures du pipeline, `run_checks.py` | ⬜ |
 | 4 | Power BI, échantillons, README final, archive ZIP, répétition de la démo | ⬜ |
 

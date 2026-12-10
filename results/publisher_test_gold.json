@@ -1,0 +1,27 @@
+{
+  "lots": [
+    {
+      "run_id": "test_gold",
+      "scenario": "natif",
+      "entree": "D:\\Projet\\olist-mqtt-datalake-powerbi\\work\\orders_split.parquet",
+      "filtres": {
+        "from_date": "2018-04-01",
+        "to_date": null,
+        "limit": 300
+      },
+      "cadence_demandee": 100.0,
+      "commandes_emises": 300,
+      "doublons_emis": 6,
+      "invalides_emis": 3,
+      "messages_emis": 309,
+      "messages_confirmes_par_le_broker": 309,
+      "premiere_livraison_historique": "2018-04-01 01:46:52",
+      "derniere_livraison_historique": "2018-04-02 22:12:16",
+      "debut_utc": "2026-12-10T18:38:36.485020+00:00",
+      "fin_utc": "2026-12-10T18:38:39.476988+00:00",
+      "duree_secondes": 2.992,
+      "cadence_observee": 103.3
+    }
+  ],
+  "total_commandes_emises": 300
+}
