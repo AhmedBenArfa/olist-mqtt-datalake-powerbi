@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Mesures.Score de la règle statistique",
-              "nativeQueryRef": "Score de la règle statistique"
+              "nativeQueryRef": "Score de la règle statistique",
+              "displayName": "Score de la règle"
             }
           ]
         }

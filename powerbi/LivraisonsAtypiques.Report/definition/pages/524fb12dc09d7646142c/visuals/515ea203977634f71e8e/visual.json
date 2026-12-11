@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "515ea203977634f71e8e",
   "position": {
-    "x": 573,
+    "x": 588,
     "y": 80,
     "z": 5,
     "height": 84,
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Mesures.Score de la commande",
-              "nativeQueryRef": "Score de la commande"
+              "nativeQueryRef": "Score de la commande",
+              "displayName": "Score du modèle"
             }
           ]
         }
