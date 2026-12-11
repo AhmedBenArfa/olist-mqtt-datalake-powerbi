@@ -1,6 +1,6 @@
 {
   "run_id": "natif_v1",
-  "date_utc": "2026-12-11T04:33:59+00:00",
+  "date_utc": "2026-12-11T22:25:05+00:00",
   "controles": {
     "source_perimetre_eq_table_prix": true,
     "source_perimetre_eq_table_fret": true,
@@ -36,34 +36,55 @@
     "toutes_periodes": {
       "commandes_livrees": 94810,
       "duree_moyenne_livraison_jours": 12.5982,
+      "duree_mediane_livraison_jours": 10.2577,
       "taux_livraison_a_l_heure": 0.932718,
       "commandes_avec_deux_dates_valides": 94810,
       "commandes_en_retard": 6379,
+      "taux_de_retard": 0.067282,
       "jours_de_retard_moyens_si_retard": 10.5518,
       "fret_total": 2159286.46,
       "valeur_articles_totale": 13004353.7,
       "ratio_de_fret": 0.166043,
+      "fret_moyen_par_commande": 22.7749,
       "commandes_evaluees": 94810,
       "commandes_signalees": 1323,
       "taux_alertes": 0.013954,
       "commandes_non_evaluees": 0,
-      "commandes_sans_date_promise": 0
+      "commandes_non_eligibles": 0,
+      "commandes_sans_date_promise": 0,
+      "commandes_comparees": 94810,
+      "signalees_isolation_forest": 1323,
+      "signalees_regle_statistique": 1489,
+      "signalees_par_les_deux": 482,
+      "taux_alertes_isolation_forest": 0.013954,
+      "taux_alertes_regle_statistique": 0.015705
     },
     "periode_test": {
       "commandes_livrees": 17725,
       "duree_moyenne_livraison_jours": 9.392,
+      "duree_mediane_livraison_jours": 7.7222,
       "taux_livraison_a_l_heure": 0.953963,
       "commandes_avec_deux_dates_valides": 17725,
       "commandes_en_retard": 816,
+      "taux_de_retard": 0.046037,
       "jours_de_retard_moyens_si_retard": 8.4179,
       "fret_total": 448891.51,
       "valeur_articles_totale": 2483692.34,
       "ratio_de_fret": 0.180736,
+      "fret_moyen_par_commande": 25.3253,
       "commandes_evaluees": 17725,
       "commandes_signalees": 272,
       "taux_alertes": 0.015346,
       "commandes_non_evaluees": 0,
-      "commandes_sans_date_promise": 0
-    }
+      "commandes_non_eligibles": 0,
+      "commandes_sans_date_promise": 0,
+      "commandes_comparees": 17725,
+      "signalees_isolation_forest": 272,
+      "signalees_regle_statistique": 238,
+      "signalees_par_les_deux": 84,
+      "taux_alertes_isolation_forest": 0.015346,
+      "taux_alertes_regle_statistique": 0.013427
+    },
+    "commandes_hors_rejeu": 8
   }
 }

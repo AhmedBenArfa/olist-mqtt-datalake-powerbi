@@ -15,8 +15,9 @@ Une entreprise de distribution en ligne veut améliorer sa **qualité de service
 - **prioriser les commandes à analyser** plutôt que de tout passer en revue à la main.
 
 Le projet construit une chaîne complète qui **reçoit des commandes livrées**, **conserve
-leur historique** et **signale les profils atypiques**, puis restitue le tout dans deux pages
-Power BI destinées aux responsables business.
+leur historique** et **signale les profils atypiques**, puis restitue le tout dans un rapport
+Power BI destiné aux responsables business (deux pages d'analyse, une fiche par commande, une
+page de contrôle des méthodes et une page pour le lot publié en direct).
 
 > **Ce que fait le modèle — et ce qu'il ne fait pas.**
 > Il réalise un **diagnostic après livraison** : il repère des commandes dont la durée ou les
@@ -60,7 +61,7 @@ flowchart LR
     P02 --> PUB
     MOD --> SUB
     GO --> EXP["08 Export Gold<br/>CSV en étoile"]
-    EXP --> PBI["Power BI Desktop<br/>2 pages · Actualiser"]
+    EXP --> PBI["Power BI Desktop<br/>5 pages · Actualiser"]
 ```
 
 - **Hors ligne** : préparation, découpage, entraînement et calibration tournent une seule fois.
@@ -276,7 +277,7 @@ Documentation PDF (une fiche par étape + dossier complet dans `docs/pdf/`) :
 │   ├── run_checks.py            contrôles transverses automatiques
 │   ├── make_archive.py          archive ZIP de remise
 │   ├── common/                  config, features, quality, detectors, lake_io
-│   └── outils/                  docs_vers_pdf.py (documentation Markdown → PDF)
+│   └── outils/                  documentation Markdown → PDF, thème et fonds Power BI
 ├── datalake/                    bronze/ silver/ gold/ (non versionné, sauf exports)
 ├── models/                      règle statistique, Isolation Forest, seuils, manifeste
 ├── quality/                     commandes hors rejeu, contrôles de jointure
@@ -286,7 +287,7 @@ Documentation PDF (une fiche par étape + dossier complet dans `docs/pdf/`) :
 ├── docs/                        dictionnaire, conventions de calcul, mesures DAX, journal
 │   ├── etapes/                  une fiche Markdown par étape réalisée
 │   └── pdf/                     les mêmes documents en PDF + dossier_projet.pdf
-├── powerbi/                     rapport.pbix
+├── powerbi/                     LivraisonsAtypiques.pbip (rapport + modèle), theme/
 └── rapport/                     rapport final PDF (6 à 8 pages hors annexes)
 ```
 
@@ -294,22 +295,36 @@ Documentation PDF (une fiche par étape + dossier complet dans `docs/pdf/`) :
 
 ## 9. Power BI
 
+Ouvrir `powerbi\LivraisonsAtypiques.pbip` dans Power BI Desktop (format projet : rapport et
+modèle enregistrés en fichiers texte, lisibles et versionnés).
+
+**Sur un autre poste** : Accueil > Transformer les données > Gérer les paramètres, mettre dans
+`DossierProjet` le chemin du dossier du projet, puis **Actualiser**. Le second paramètre,
+`DebutLotDemo` (2018-08-27), sépare le rejeu principal du lot de démonstration.
+
 Modèle en étoile alimenté par les exports de `datalake/gold/export/` :
 
 - **FactCommandes** — une ligne par commande livrée du `run_id` natif retenu, modèle retenu ;
-- **DimDateLivraison** — un jour par ligne (année, trimestre, mois, année-mois) ;
-- **DimRegion** — un `customer_state` par ligne.
+- **DimDateLivraison** — un jour par ligne (année, trimestre, mois, année-mois, période du
+  découpage) ; relation un à plusieurs sur `delivered_date` ;
+- **DimRegion** — un `customer_state` par ligne ; relation un à plusieurs sur `customer_state` ;
+- **ComparaisonMethodes** — décisions des deux méthodes, reliée au fait par `order_id` ;
+- **HorsRejeu** — commandes livrées sans date de livraison (effectifs de contrôle) ;
+- **Mesures** — les 44 mesures DAX, en six dossiers.
 
-Deux pages, avec segments *période de livraison* et *région* :
+Cinq pages, avec segments *période du découpage*, *région* et *jour de livraison* :
 
 | Page | Question métier |
 | --- | --- |
-| **Qualité de service** | Où le service se dégrade-t-il ? Volumes, délais, ponctualité par période et région |
-| **Frais et commandes à examiner** | Quels cas analyser en priorité ? Fret, ratio de fret, exclusions, alertes, liste détaillée |
+| **Qualité de service** | Où le service se dégrade-t-il ? Volumes, délais, ponctualité par mois et par région |
+| **Frais et commandes à examiner** | Quels cas analyser en priorité ? Fret, ratio de fret, taux d'alertes, liste des commandes à examiner |
+| **Fiche commande** (extraction) | Pourquoi cette commande est-elle signalée ? Ses valeurs face aux repères de sa région |
+| **Méthodes et contrôles** | Les deux méthodes repèrent-elles les mêmes commandes ? Croisement descriptif avec le retard, effectifs de contrôle |
+| **En direct : lot de démonstration** | Les commandes publiées pendant la démonstration, après **Actualiser** |
 
 Trois dénominateurs à ne jamais confondre : **commandes livrées** (volumes), **commandes avec
 dates réelle et estimée valides** (ponctualité), **commandes effectivement évaluées** (alertes).
-Les définitions des mesures sont dans [`docs/mesures_dax.md`](docs/mesures_dax.md).
+Formules et vérification contre Python : [`docs/mesures_dax.md`](docs/mesures_dax.md).
 
 ---
 
@@ -330,7 +345,8 @@ Les définitions des mesures sont dans [`docs/mesures_dax.md`](docs/mesures_dax.
 | 3 | `05_calibrate_thresholds.py` : seuils figés (version `v1`) | ✅ |
 | 3 | Détection dans le subscriber, couche Gold, export en ligne | ✅ |
 | 3 | Rejeu principal `natif_v1`, export Gold, injections, évaluation, mesures du pipeline, `run_checks.py` | ✅ |
-| 4 | Power BI, échantillons, README final, archive ZIP, répétition de la démo | ⬜ |
+| 4 | Rapport Power BI (5 pages, 44 mesures vérifiées contre Python) | ✅ |
+| 4 | Échantillons, README final, archive ZIP, répétition de la démo | ⬜ |
 
 ### Décisions prises
 

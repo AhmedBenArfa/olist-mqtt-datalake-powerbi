@@ -177,18 +177,40 @@ def reference_values(fact):
     return {
         "commandes_livrees": int(fact["order_id"].nunique()),
         "duree_moyenne_livraison_jours": round(float(fact["delivery_days"].mean()), 4),
+        "duree_mediane_livraison_jours": round(float(fact["delivery_days"].median()), 4),
         "taux_livraison_a_l_heure": round(float((fact.loc[both_dates, "is_late"] == 0).mean()), 6),
         "commandes_avec_deux_dates_valides": int(both_dates.sum()),
         "commandes_en_retard": int(late.sum()),
+        "taux_de_retard": round(float((fact.loc[both_dates, "is_late"] == 1).mean()), 6),
         "jours_de_retard_moyens_si_retard": round(float(fact.loc[late, "late_days"].mean()), 4),
         "fret_total": round(float(fact["freight_sum"].sum()), 2),
         "valeur_articles_totale": round(float(fact["items_price_sum"].sum()), 2),
         "ratio_de_fret": round(float(fact["freight_sum"].sum() / fact["items_price_sum"].sum()), 6),
+        "fret_moyen_par_commande": round(float(fact["freight_sum"].sum() / fact["order_id"].nunique()), 4),
         "commandes_evaluees": int(evaluated.sum()),
         "commandes_signalees": int((fact["decision"] == "signalee").sum()),
         "taux_alertes": round(float((fact.loc[evaluated, "decision"] == "signalee").mean()), 6),
         "commandes_non_evaluees": int((~evaluated).sum()),
+        "commandes_non_eligibles": int((fact["quality_status"] == "non_eligible").sum()),
         "commandes_sans_date_promise": int(fact["estimated_date"].isna().sum()),
+    }
+
+
+def reference_methods(comparison):
+    """Valeurs des mesures de la page « Méthodes et contrôles », sur comparaison_methodes.csv.
+
+    Entrée : DataFrame de comparaison (une ligne par commande, décisions des deux méthodes).
+    Sortie : effectifs signalés par méthode, accord, taux d'alertes de chaque méthode
+    (signalées / commandes notées par cette méthode).
+    """
+    stat, iforest = comparison["flag_stat"] == 1, comparison["flag_iforest"] == 1
+    return {
+        "commandes_comparees": int(len(comparison)),
+        "signalees_isolation_forest": int(iforest.sum()),
+        "signalees_regle_statistique": int(stat.sum()),
+        "signalees_par_les_deux": int((stat & iforest).sum()),
+        "taux_alertes_isolation_forest": round(float(iforest.sum() / comparison["flag_iforest"].notna().sum()), 6),
+        "taux_alertes_regle_statistique": round(float(stat.sum() / comparison["flag_stat"].notna().sum()), 6),
     }
 
 
@@ -244,12 +266,18 @@ def main():
     if fact is not None:
         # Toutes périodes (pages sans segment) et période de test seule (segment periode = test)
         test_days = dim_date.loc[dim_date["periode"] == "test", "date"]
+        test_fact = fact[fact["delivered_date"].isin(test_days)]
+        comparison = pd.read_csv(paths["datalake"] / "gold" / "export" / "comparaison_methodes.csv",
+                                 dtype={"order_id": str})
         report["valeurs_reference_powerbi"] = {
-            "toutes_periodes": reference_values(fact),
-            "periode_test": reference_values(fact[fact["delivered_date"].isin(test_days)]),
+            "toutes_periodes": {**reference_values(fact), **reference_methods(comparison)},
+            "periode_test": {**reference_values(test_fact),
+                             **reference_methods(comparison[comparison["order_id"].isin(test_fact["order_id"])])},
+            # Livrées sans date de livraison : hors du fait, donc hors des segments de période
+            "commandes_hors_rejeu": int(len(pd.read_csv(paths["quality"] / "hors_rejeu.csv"))),
         }
         for scope, values in report["valeurs_reference_powerbi"].items():
-            for name, value in values.items():
+            for name, value in (values.items() if isinstance(values, dict) else [(scope, values)]):
                 LOGGER.info("Référence Power BI [%s] %-36s %s", scope, name, value)
     (paths["results"] / "controles.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     LOGGER.info("Écrit : %s", paths["results"] / "controles.json")
