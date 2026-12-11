@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bandeau" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0A1B2E"/>
+      <stop offset="0.6" stop-color="#0F2742"/>
+      <stop offset="1" stop-color="#153A69"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.9" cy="0" r="0.5" gradientTransform="scale(1 4)">
+      <stop offset="0" stop-color="#0E9F86" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#0E9F86" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0E9F86"/>
+      <stop offset="1" stop-color="#2468C4"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#F3F6F9"/>
+  <rect width="1280" height="64" fill="url(#bandeau)"/>
+  <rect width="1280" height="64" fill="url(#halo)"/>
+  <polygon points="66,20 44,31 44,55 66,44" fill="#E9732C" fill-opacity="0.35"/>
+  <polygon points="22,20 44,31 44,55 22,44" fill="#E9732C" fill-opacity="0.18"/>
+  <polygon points="44,9 66,20 44,31 22,20" stroke="#FFFFFF" stroke-opacity="0.92" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+  <polygon points="22,20 44,31 44,55 22,44" stroke="#FFFFFF" stroke-opacity="0.92" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+  <polygon points="66,20 44,31 44,55 66,44" stroke="#FFFFFF" stroke-opacity="0.92" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+  <polyline points="33,14.5 55,25.5 55,49.5" stroke="#E9732C"
+            stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+  <line x1="80" y1="14" x2="80" y2="50" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1"/>
+  <path d="M 905,44 L 968,30 L 1032,40 L 1098,22 L 1160,33" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.6" stroke-dasharray="5 5"/>
+  <circle cx="905" cy="44" r="3" fill="#0F2742" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.4"/>
+  <circle cx="968" cy="30" r="3" fill="#0F2742" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.4"/>
+  <circle cx="1032" cy="40" r="3" fill="#0F2742" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.4"/>
+  <circle cx="1098" cy="22" r="3" fill="#0F2742" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.4"/>
+  <path d="M 1160,42 C 1151,31 1152,20 1160,20 C 1168,20 1169,31 1160,42 Z" fill="#E9732C" fill-opacity="0.9"/>
+  <circle cx="1160" cy="29" r="3" fill="#0F2742"/>
+  <rect y="64" width="1280" height="3" fill="url(#accent)"/>
+  <rect x="16" y="76" width="1248" height="48" rx="8" fill="#FFFFFF" stroke="#DCE3EA"/>
+  <line x1="24" y1="692" x2="1256" y2="692" stroke="#DCE3EA" stroke-width="1"/>
+  <text x="24" y="710" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#5B6B7A">Données : Olist, Brazilian E-Commerce Public Dataset (Kaggle, CC BY-NC-SA 4.0)  ·  Commandes livrées rejouées via MQTT  ·  Montants dans l'unité de la source</text>
+  <text x="1256" y="711" text-anchor="end" fill="#0F2742">
+    <tspan font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#5B6B7A">Conception et réalisation</tspan>
+    <tspan dx="7" font-family="Segoe Script, Segoe UI, cursive" font-size="15">Ahmed Ben Arfa</tspan>
+  </text>
+  <rect y="718" width="1280" height="2" fill="url(#accent)"/>
+</svg>
