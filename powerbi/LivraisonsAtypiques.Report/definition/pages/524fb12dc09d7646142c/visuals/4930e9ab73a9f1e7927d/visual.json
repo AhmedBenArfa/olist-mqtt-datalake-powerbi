@@ -1,0 +1,181 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "4930e9ab73a9f1e7927d",
+  "position": {
+    "x": 16,
+    "y": 188,
+    "z": 4,
+    "height": 230,
+    "width": 616,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Région de la commande"
+                }
+              },
+              "queryRef": "Mesures.Région de la commande",
+              "nativeQueryRef": "Région de la commande",
+              "displayName": "Région"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Durée de la commande"
+                }
+              },
+              "queryRef": "Mesures.Durée de la commande",
+              "nativeQueryRef": "Durée de la commande",
+              "displayName": "Durée (jours)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Ratio de fret de la commande"
+                }
+              },
+              "queryRef": "Mesures.Ratio de fret de la commande",
+              "nativeQueryRef": "Ratio de fret de la commande",
+              "displayName": "Ratio de fret"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Valeur de la commande"
+                }
+              },
+              "queryRef": "Mesures.Valeur de la commande",
+              "nativeQueryRef": "Valeur de la commande",
+              "displayName": "Valeur"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Fret de la commande"
+                }
+              },
+              "queryRef": "Mesures.Fret de la commande",
+              "nativeQueryRef": "Fret de la commande",
+              "displayName": "Fret"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Articles de la commande"
+                }
+              },
+              "queryRef": "Mesures.Articles de la commande",
+              "nativeQueryRef": "Articles de la commande",
+              "displayName": "Articles"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Statut de livraison"
+                }
+              },
+              "queryRef": "Mesures.Statut de livraison",
+              "nativeQueryRef": "Statut de livraison",
+              "displayName": "Livraison"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Jours de retard de la commande"
+                }
+              },
+              "queryRef": "Mesures.Jours de retard de la commande",
+              "nativeQueryRef": "Jours de retard de la commande",
+              "displayName": "Jours de retard"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cette commande'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

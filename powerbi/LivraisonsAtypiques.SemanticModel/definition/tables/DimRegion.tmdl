@@ -1,0 +1,26 @@
+/// Une ligne par région client (customer_state) présente dans le fait
+table DimRegion
+	lineageTag: 66b95cc1-81bc-4659-a6a3-644f3c50bec1
+
+	column customer_state
+		dataType: string
+		isKey
+		lineageTag: cb7097b5-e11e-4380-b908-06d7a09392ec
+		summarizeBy: none
+		sourceColumn: customer_state
+
+		annotation SummarizationSetBy = User
+
+	partition DimRegion = m
+		mode: import
+		source =
+				// Auteur : Ahmed Ben Arfa
+				// dim_region.csv : clé customer_state, aucune région inventée.
+				let
+				    Source = LireCsv("datalake\gold\export\dim_region.csv"),
+				    Vides = Table.TransformColumns(Source, {}, each if _ = "" then null else _),
+				    Types = Table.TransformColumnTypes(Vides, {{"customer_state", type text}}, "en-US")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table

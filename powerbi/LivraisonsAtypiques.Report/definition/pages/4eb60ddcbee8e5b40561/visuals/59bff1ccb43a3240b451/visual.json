@@ -1,0 +1,134 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "59bff1ccb43a3240b451",
+  "position": {
+    "x": 856,
+    "y": 244,
+    "z": 9,
+    "height": 214,
+    "width": 408,
+    "tabOrder": 9
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDateLivraison"
+                    }
+                  },
+                  "Property": "annee_mois"
+                }
+              },
+              "queryRef": "DimDateLivraison.annee_mois",
+              "nativeQueryRef": "annee_mois",
+              "displayName": "Mois de livraison",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Taux d'alertes d'Isolation Forest"
+                }
+              },
+              "queryRef": "Mesures.Taux d'alertes d'Isolation Forest",
+              "nativeQueryRef": "Taux d'alertes d'Isolation Forest",
+              "displayName": "Isolation Forest"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Taux d'alertes de la règle statistique"
+                }
+              },
+              "queryRef": "Mesures.Taux d'alertes de la règle statistique",
+              "nativeQueryRef": "Taux d'alertes de la règle statistique",
+              "displayName": "Règle statistique"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DimDateLivraison"
+                  }
+                },
+                "Property": "annee_mois"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Taux d''alertes par mois'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Budget de calibration : 2 % des commandes de validation'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

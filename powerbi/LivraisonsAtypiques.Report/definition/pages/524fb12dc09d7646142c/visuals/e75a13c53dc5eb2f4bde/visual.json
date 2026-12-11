@@ -1,0 +1,121 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "e75a13c53dc5eb2f4bde",
+  "position": {
+    "x": 648,
+    "y": 188,
+    "z": 5,
+    "height": 230,
+    "width": 616,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Durée médiane de la région"
+                }
+              },
+              "queryRef": "Mesures.Durée médiane de la région",
+              "nativeQueryRef": "Durée médiane de la région",
+              "displayName": "Durée médiane (jours)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Ratio de fret de la région"
+                }
+              },
+              "queryRef": "Mesures.Ratio de fret de la région",
+              "nativeQueryRef": "Ratio de fret de la région",
+              "displayName": "Ratio de fret"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Commandes de la région"
+                }
+              },
+              "queryRef": "Mesures.Commandes de la région",
+              "nativeQueryRef": "Commandes de la région",
+              "displayName": "Commandes livrées"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Taux d'alertes de la région"
+                }
+              },
+              "queryRef": "Mesures.Taux d'alertes de la région",
+              "nativeQueryRef": "Taux d'alertes de la région",
+              "displayName": "Taux d'alertes"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Sa région (référence descriptive, période filtrée)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

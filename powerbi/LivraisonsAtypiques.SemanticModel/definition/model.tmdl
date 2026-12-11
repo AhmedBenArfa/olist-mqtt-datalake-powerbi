@@ -1,0 +1,21 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["DossierProjet", "DebutLotDemo", "LireCsv", "FactCommandes", "DimDateLivraison", "DimRegion", "ComparaisonMethodes", "HorsRejeu"]
+
+ref table FactCommandes
+ref table DimDateLivraison
+ref table DimRegion
+ref table ComparaisonMethodes
+ref table HorsRejeu
+ref table Mesures

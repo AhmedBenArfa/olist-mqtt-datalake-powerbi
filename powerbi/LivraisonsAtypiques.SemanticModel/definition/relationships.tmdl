@@ -1,0 +1,11 @@
+relationship 0c4d568a-bea8-434c-9b13-11dc1e4779f5
+	fromColumn: FactCommandes.delivered_date
+	toColumn: DimDateLivraison.date
+
+relationship ae91c7dc-eb61-4e1d-8736-a79919d164ac
+	fromColumn: FactCommandes.customer_state
+	toColumn: DimRegion.customer_state
+
+relationship f24ea1d5-9321-492b-90e0-1b2ef5d575e1
+	fromColumn: ComparaisonMethodes.order_id
+	toColumn: FactCommandes.order_id

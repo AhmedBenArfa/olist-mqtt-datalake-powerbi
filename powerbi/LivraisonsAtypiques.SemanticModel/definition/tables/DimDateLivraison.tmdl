@@ -1,0 +1,85 @@
+/// Calendrier des jours de livraison, avec la période du découpage chronologique
+table DimDateLivraison
+	lineageTag: 984e4097-26b3-4825-924c-db6e4bc499cc
+	dataCategory: Time
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: 17704062-f572-4c53-8225-bb60e2616dcd
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column annee
+		dataType: int64
+		formatString: 0
+		lineageTag: e9f220da-a907-418c-87cc-7babfa5bfe87
+		summarizeBy: none
+		sourceColumn: annee
+
+		annotation SummarizationSetBy = User
+
+	column trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: 15cd2d02-2e78-4336-9ce4-7352be237593
+		summarizeBy: none
+		sourceColumn: trimestre
+
+		annotation SummarizationSetBy = User
+
+	column mois
+		dataType: int64
+		formatString: 0
+		lineageTag: 3372a4d8-d83a-4faa-b20b-22c23dea885a
+		summarizeBy: none
+		sourceColumn: mois
+
+		annotation SummarizationSetBy = User
+
+	column annee_mois
+		dataType: string
+		lineageTag: 30d91836-713a-4c19-a136-b5ad2a00448c
+		summarizeBy: none
+		sourceColumn: annee_mois
+
+		annotation SummarizationSetBy = User
+
+	column periode
+		dataType: string
+		lineageTag: 44e88390-b0bf-4186-8649-9a59be5fbe69
+		summarizeBy: none
+		sourceColumn: periode
+		sortByColumn: periode_ordre
+
+		annotation SummarizationSetBy = User
+
+	column periode_ordre
+		dataType: int64
+		formatString: 0
+		lineageTag: c6200dc5-9ec1-4232-ac72-7b2125989174
+		summarizeBy: none
+		sourceColumn: periode_ordre
+
+		annotation SummarizationSetBy = User
+
+	partition DimDateLivraison = m
+		mode: import
+		source =
+				// Auteur : Ahmed Ben Arfa
+				// dim_date_livraison.csv : un jour par ligne, du premier jour livré à la fin du test,
+				// lot de démonstration compris. periode_ordre range les périodes dans l'ordre du temps.
+				let
+				    Source = LireCsv("datalake\gold\export\dim_date_livraison.csv"),
+				    Vides = Table.TransformColumns(Source, {}, each if _ = "" then null else _),
+				    Types = Table.TransformColumnTypes(Vides, {{"date", type date}, {"annee", Int64.Type}, {"trimestre", Int64.Type}, {"mois", Int64.Type}, {"annee_mois", type text}, {"periode", type text}}, "en-US"),
+				    Ordre = Table.AddColumn(Types, "periode_ordre", each if [periode] = "apprentissage" then 1 else if [periode] = "validation" then 2 else 3, Int64.Type)
+				in
+				    Ordre
+
+	annotation PBI_ResultType = Table

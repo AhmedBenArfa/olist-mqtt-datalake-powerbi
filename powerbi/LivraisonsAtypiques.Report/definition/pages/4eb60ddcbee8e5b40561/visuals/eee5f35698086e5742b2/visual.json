@@ -1,0 +1,120 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "eee5f35698086e5742b2",
+  "position": {
+    "x": 16,
+    "y": 470,
+    "z": 10,
+    "height": 214,
+    "width": 616,
+    "tabOrder": 10
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCommandes"
+                    }
+                  },
+                  "Property": "decision_libelle"
+                }
+              },
+              "queryRef": "FactCommandes.decision_libelle",
+              "nativeQueryRef": "decision_libelle",
+              "displayName": "Décision du modèle",
+              "active": true
+            }
+          ]
+        },
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCommandes"
+                    }
+                  },
+                  "Property": "statut_livraison"
+                }
+              },
+              "queryRef": "FactCommandes.statut_livraison",
+              "nativeQueryRef": "statut_livraison",
+              "displayName": "Livraison"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Commandes livrées"
+                }
+              },
+              "queryRef": "Mesures.Commandes livrées",
+              "nativeQueryRef": "Commandes livrées",
+              "displayName": "Commandes"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Croisement alerte × retard observé'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tableau descriptif, sans calcul de précision'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

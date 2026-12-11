@@ -1,0 +1,112 @@
+/// Commandes livrées sans date de livraison client, tracées hors rejeu avec leur motif
+table HorsRejeu
+	lineageTag: d6f388b7-8d55-439d-9ecb-9b73cd19e3fe
+
+	column order_id
+		dataType: string
+		lineageTag: e02704be-e0b5-4829-b75d-6b6ba3b8e581
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = User
+
+	column customer_id
+		dataType: string
+		lineageTag: 48d72f62-31d3-49d3-8d6b-dbc5a05f39f9
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = User
+
+	column order_status
+		dataType: string
+		lineageTag: 15f68c8d-d2bc-4599-8d51-558d04d4b6d7
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = User
+
+	column order_purchase_timestamp
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: c3180307-ab87-4ce1-9039-4aef56e51642
+		summarizeBy: none
+		sourceColumn: order_purchase_timestamp
+
+		annotation SummarizationSetBy = User
+
+	column order_delivered_customer_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: 2d06bc43-e138-4c77-a5a6-b4590b9729a6
+		summarizeBy: none
+		sourceColumn: order_delivered_customer_date
+
+		annotation SummarizationSetBy = User
+
+	column order_estimated_delivery_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: 9b9ee994-415e-4e5d-8431-cd557237e1a0
+		summarizeBy: none
+		sourceColumn: order_estimated_delivery_date
+
+		annotation SummarizationSetBy = User
+
+	column customer_state
+		dataType: string
+		lineageTag: c2a8a6a6-cea6-45a0-8bae-963a55c7abca
+		summarizeBy: none
+		sourceColumn: customer_state
+
+		annotation SummarizationSetBy = User
+
+	column items_price_sum
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4051aa32-28f7-4460-8b3a-f2bdfea8a843
+		summarizeBy: none
+		sourceColumn: items_price_sum
+
+		annotation SummarizationSetBy = User
+
+	column freight_sum
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9dedc63e-1455-4bb5-b10c-95ece9552f4c
+		summarizeBy: none
+		sourceColumn: freight_sum
+
+		annotation SummarizationSetBy = User
+
+	column n_items
+		dataType: int64
+		formatString: 0
+		lineageTag: 75d596f1-d255-402e-ac3d-683be4d4e46f
+		summarizeBy: none
+		sourceColumn: n_items
+
+		annotation SummarizationSetBy = User
+
+	column quality_reason
+		dataType: string
+		lineageTag: 94c8276d-4acc-4ae1-b45d-2494bbac5ff5
+		summarizeBy: none
+		sourceColumn: quality_reason
+
+		annotation SummarizationSetBy = User
+
+	partition HorsRejeu = m
+		mode: import
+		source =
+				// Auteur : Ahmed Ben Arfa
+				// quality/hors_rejeu.csv (01_prepare_orders.py) : hors du fait, comptées dans les
+				// effectifs de contrôle.
+				let
+				    Source = LireCsv("quality\hors_rejeu.csv"),
+				    Vides = Table.TransformColumns(Source, {}, each if _ = "" then null else _),
+				    Types = Table.TransformColumnTypes(Vides, {{"order_id", type text}, {"customer_id", type text}, {"order_status", type text}, {"order_purchase_timestamp", type datetime}, {"order_delivered_customer_date", type datetime}, {"order_estimated_delivery_date", type datetime}, {"customer_state", type text}, {"items_price_sum", type number}, {"freight_sum", type number}, {"n_items", Int64.Type}, {"quality_reason", type text}}, "en-US")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table

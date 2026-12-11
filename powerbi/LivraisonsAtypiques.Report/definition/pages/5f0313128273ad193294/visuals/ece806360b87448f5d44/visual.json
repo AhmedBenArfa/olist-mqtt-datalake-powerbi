@@ -1,0 +1,153 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "ece806360b87448f5d44",
+  "position": {
+    "x": 648,
+    "y": 470,
+    "z": 10,
+    "height": 214,
+    "width": 616,
+    "tabOrder": 10
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimRegion"
+                    }
+                  },
+                  "Property": "customer_state"
+                }
+              },
+              "queryRef": "DimRegion.customer_state",
+              "nativeQueryRef": "customer_state",
+              "displayName": "Région"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Commandes livrées"
+                }
+              },
+              "queryRef": "Mesures.Commandes livrées",
+              "nativeQueryRef": "Commandes livrées"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Durée moyenne de livraison"
+                }
+              },
+              "queryRef": "Mesures.Durée moyenne de livraison",
+              "nativeQueryRef": "Durée moyenne de livraison",
+              "displayName": "Durée moyenne"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Taux de livraison à l'heure"
+                }
+              },
+              "queryRef": "Mesures.Taux de livraison à l'heure",
+              "nativeQueryRef": "Taux de livraison à l'heure",
+              "displayName": "À l'heure"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Commandes en retard"
+                }
+              },
+              "queryRef": "Mesures.Commandes en retard",
+              "nativeQueryRef": "Commandes en retard",
+              "displayName": "En retard"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Retard moyen (jours)"
+                }
+              },
+              "queryRef": "Mesures.Retard moyen (jours)",
+              "nativeQueryRef": "Retard moyen (jours)",
+              "displayName": "Retard moyen"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Mesures"
+                  }
+                },
+                "Property": "Commandes livrées"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ponctualité par région'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

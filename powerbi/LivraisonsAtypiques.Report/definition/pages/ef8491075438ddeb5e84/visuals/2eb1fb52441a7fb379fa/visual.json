@@ -1,0 +1,291 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "2eb1fb52441a7fb379fa",
+  "position": {
+    "x": 452,
+    "y": 244,
+    "z": 9,
+    "height": 440,
+    "width": 812,
+    "tabOrder": 9
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCommandes"
+                    }
+                  },
+                  "Property": "order_id"
+                }
+              },
+              "queryRef": "FactCommandes.order_id",
+              "nativeQueryRef": "order_id",
+              "displayName": "Commande"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCommandes"
+                    }
+                  },
+                  "Property": "delivered_date"
+                }
+              },
+              "queryRef": "FactCommandes.delivered_date",
+              "nativeQueryRef": "delivered_date",
+              "displayName": "Livrée le"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCommandes"
+                    }
+                  },
+                  "Property": "customer_state"
+                }
+              },
+              "queryRef": "FactCommandes.customer_state",
+              "nativeQueryRef": "customer_state",
+              "displayName": "Région"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCommandes"
+                    }
+                  },
+                  "Property": "delivery_days"
+                }
+              },
+              "queryRef": "FactCommandes.delivery_days",
+              "nativeQueryRef": "delivery_days",
+              "displayName": "Durée (j)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCommandes"
+                    }
+                  },
+                  "Property": "items_price_sum"
+                }
+              },
+              "queryRef": "FactCommandes.items_price_sum",
+              "nativeQueryRef": "items_price_sum",
+              "displayName": "Valeur"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCommandes"
+                    }
+                  },
+                  "Property": "freight_sum"
+                }
+              },
+              "queryRef": "FactCommandes.freight_sum",
+              "nativeQueryRef": "freight_sum",
+              "displayName": "Fret"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCommandes"
+                    }
+                  },
+                  "Property": "freight_ratio"
+                }
+              },
+              "queryRef": "FactCommandes.freight_ratio",
+              "nativeQueryRef": "freight_ratio",
+              "displayName": "Ratio"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCommandes"
+                    }
+                  },
+                  "Property": "n_items"
+                }
+              },
+              "queryRef": "FactCommandes.n_items",
+              "nativeQueryRef": "n_items",
+              "displayName": "Articles"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCommandes"
+                    }
+                  },
+                  "Property": "statut_livraison"
+                }
+              },
+              "queryRef": "FactCommandes.statut_livraison",
+              "nativeQueryRef": "statut_livraison",
+              "displayName": "Livraison"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCommandes"
+                    }
+                  },
+                  "Property": "score"
+                }
+              },
+              "queryRef": "FactCommandes.score",
+              "nativeQueryRef": "score",
+              "displayName": "Score"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FactCommandes"
+                  }
+                },
+                "Property": "score"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Commandes à examiner'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Score supérieur au seuil figé · clic droit sur une ligne > Extraire > Fiche commande'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "a90f9989fa6d6a8498ba",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactCommandes"
+              }
+            },
+            "Property": "decision"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "f",
+              "Entity": "FactCommandes",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "f"
+                          }
+                        },
+                        "Property": "decision"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'signalee'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

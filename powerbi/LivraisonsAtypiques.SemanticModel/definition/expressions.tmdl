@@ -1,0 +1,30 @@
+/// Dossier racine du projet. Sur un autre poste : remplacer par le dossier de la copie du
+/// projet (Transformer les données > Modifier les paramètres), puis Actualiser
+expression DossierProjet = "D:\Projet\olist-mqtt-datalake-powerbi" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 73fd0ba4-c68f-4ea8-a4ae-4bcbe09fd4fe
+
+	annotation PBI_ResultType = Text
+
+/// Premier jour de livraison du lot de démonstration (AAAA-MM-JJ) : le rejeu principal
+/// s'arrête la veille, la suite est publiée pendant la démonstration sous le même run_id
+expression DebutLotDemo = "2018-08-27" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 670b9790-5162-4169-8b11-154f446e8360
+
+	annotation PBI_ResultType = Text
+
+/// Fonction : lit un CSV du projet (UTF-8, virgule) et promeut les en-têtes
+expression LireCsv =
+		// Auteur : Ahmed Ben Arfa
+		// Un seul endroit dépend du disque : le paramètre DossierProjet.
+		(fichier as text) as table =>
+		let
+		    Source = Csv.Document(
+		        File.Contents(DossierProjet & "\" & fichier),
+		        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+		    ),
+		    EnTetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true])
+		in
+		    EnTetes
+	lineageTag: 098db751-f316-4eed-9691-cc88a5811bec
+
+	annotation PBI_ResultType = Function

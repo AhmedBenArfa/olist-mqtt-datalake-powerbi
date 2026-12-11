@@ -1,0 +1,166 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "959d22726a726713a5ad",
+  "position": {
+    "x": 16,
+    "y": 504,
+    "z": 7,
+    "height": 180,
+    "width": 1248,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCommandes"
+                    }
+                  },
+                  "Property": "order_id"
+                }
+              },
+              "queryRef": "FactCommandes.order_id",
+              "nativeQueryRef": "order_id",
+              "displayName": "Commande"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCommandes"
+                    }
+                  },
+                  "Property": "order_purchase_timestamp"
+                }
+              },
+              "queryRef": "FactCommandes.order_purchase_timestamp",
+              "nativeQueryRef": "order_purchase_timestamp",
+              "displayName": "Achat"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCommandes"
+                    }
+                  },
+                  "Property": "order_delivered_customer_date"
+                }
+              },
+              "queryRef": "FactCommandes.order_delivered_customer_date",
+              "nativeQueryRef": "order_delivered_customer_date",
+              "displayName": "Livraison"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCommandes"
+                    }
+                  },
+                  "Property": "estimated_date"
+                }
+              },
+              "queryRef": "FactCommandes.estimated_date",
+              "nativeQueryRef": "estimated_date",
+              "displayName": "Date promise"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCommandes"
+                    }
+                  },
+                  "Property": "customer_state"
+                }
+              },
+              "queryRef": "FactCommandes.customer_state",
+              "nativeQueryRef": "customer_state",
+              "displayName": "Région"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCommandes"
+                    }
+                  },
+                  "Property": "quality_status"
+                }
+              },
+              "queryRef": "FactCommandes.quality_status",
+              "nativeQueryRef": "quality_status",
+              "displayName": "Qualité"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCommandes"
+                    }
+                  },
+                  "Property": "model_version"
+                }
+              },
+              "queryRef": "FactCommandes.model_version",
+              "nativeQueryRef": "model_version",
+              "displayName": "Version du modèle"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCommandes"
+                    }
+                  },
+                  "Property": "run_id"
+                }
+              },
+              "queryRef": "FactCommandes.run_id",
+              "nativeQueryRef": "run_id",
+              "displayName": "Rejeu"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dates et traçabilité'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "bc9988bbb4d753de04fa",
+  "position": {
+    "x": 16,
+    "y": 136,
+    "z": 6,
+    "height": 96,
+    "width": 1248,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Signalées par Isolation Forest"
+                }
+              },
+              "queryRef": "Mesures.Signalées par Isolation Forest",
+              "nativeQueryRef": "Signalées par Isolation Forest"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Signalées par la règle statistique"
+                }
+              },
+              "queryRef": "Mesures.Signalées par la règle statistique",
+              "nativeQueryRef": "Signalées par la règle statistique"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Signalées par les deux méthodes"
+                }
+              },
+              "queryRef": "Mesures.Signalées par les deux méthodes",
+              "nativeQueryRef": "Signalées par les deux méthodes"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Commandes hors rejeu"
+                }
+              },
+              "queryRef": "Mesures.Commandes hors rejeu",
+              "nativeQueryRef": "Commandes hors rejeu"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Commandes non évaluées"
+                }
+              },
+              "queryRef": "Mesures.Commandes non évaluées",
+              "nativeQueryRef": "Commandes non évaluées"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Commandes sans date promise"
+                }
+              },
+              "queryRef": "Mesures.Commandes sans date promise",
+              "nativeQueryRef": "Commandes sans date promise"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

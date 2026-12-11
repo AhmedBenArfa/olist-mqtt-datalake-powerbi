@@ -1,0 +1,249 @@
+/// Une ligne par commande livrée du rejeu natif retenu, modèle retenu uniquement
+table FactCommandes
+	lineageTag: ee983118-8e2b-404c-a3b2-ee681d499de1
+
+	column order_id
+		dataType: string
+		lineageTag: abf2e9fe-4176-4110-b9c1-6e56a6f69d15
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = User
+
+	column event_id
+		dataType: string
+		lineageTag: 4efc7e38-48d8-4c54-bfcd-1d7b379fb8fd
+		summarizeBy: none
+		sourceColumn: event_id
+
+		annotation SummarizationSetBy = User
+
+	column run_id
+		dataType: string
+		lineageTag: 089bf6a8-919d-44ca-a892-02b1e0bc5b64
+		summarizeBy: none
+		sourceColumn: run_id
+
+		annotation SummarizationSetBy = User
+
+	column order_purchase_timestamp
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: aa88809f-058a-4d15-b334-1703a26cde2e
+		summarizeBy: none
+		sourceColumn: order_purchase_timestamp
+
+		annotation SummarizationSetBy = User
+
+	column order_delivered_customer_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: 82bb1424-7382-4090-b406-185c3aad8c03
+		summarizeBy: none
+		sourceColumn: order_delivered_customer_date
+
+		annotation SummarizationSetBy = User
+
+	column delivered_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 0032c120-5e55-488f-a282-674f8eca1160
+		summarizeBy: none
+		sourceColumn: delivered_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column estimated_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: b9e73430-5825-4665-b5d1-a711459404c4
+		summarizeBy: none
+		sourceColumn: estimated_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column customer_state
+		dataType: string
+		lineageTag: 2aa45f2c-1010-4fb5-896f-88c4fbf2faee
+		summarizeBy: none
+		sourceColumn: customer_state
+
+		annotation SummarizationSetBy = User
+
+	column items_price_sum
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5e067815-b614-414a-abe9-a73e2fb53599
+		summarizeBy: none
+		sourceColumn: items_price_sum
+
+		annotation SummarizationSetBy = User
+
+	column freight_sum
+		dataType: double
+		formatString: #,0.00
+		lineageTag: bce92f10-6b0c-4e4d-922b-8e18b375510b
+		summarizeBy: none
+		sourceColumn: freight_sum
+
+		annotation SummarizationSetBy = User
+
+	column n_items
+		dataType: int64
+		formatString: 0
+		lineageTag: 343b2fdf-fe98-426c-9fa9-19a48100a973
+		summarizeBy: none
+		sourceColumn: n_items
+
+		annotation SummarizationSetBy = User
+
+	column delivery_days
+		dataType: double
+		formatString: 0.0
+		lineageTag: fbb0c7d8-df8a-4df5-b6a9-1efad861917a
+		summarizeBy: none
+		sourceColumn: delivery_days
+
+		annotation SummarizationSetBy = User
+
+	column is_late
+		dataType: int64
+		formatString: 0
+		lineageTag: e6493fba-42f0-48a0-8754-6065a086dc29
+		summarizeBy: none
+		sourceColumn: is_late
+
+		annotation SummarizationSetBy = User
+
+	column late_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e853080-44ab-42d1-8c19-559fdf545bda
+		summarizeBy: none
+		sourceColumn: late_days
+
+		annotation SummarizationSetBy = User
+
+	column quality_status
+		dataType: string
+		lineageTag: e16fe631-7747-4a5c-95f5-ca7053bd1b2b
+		summarizeBy: none
+		sourceColumn: quality_status
+
+		annotation SummarizationSetBy = User
+
+	column quality_reason
+		dataType: string
+		lineageTag: b2ffd04f-08f7-4c6d-a9dd-a9497737b5a4
+		summarizeBy: none
+		sourceColumn: quality_reason
+
+		annotation SummarizationSetBy = User
+
+	column evaluated
+		dataType: int64
+		formatString: 0
+		lineageTag: 550f6f36-10ea-4ca9-8bfd-def651fee824
+		summarizeBy: none
+		sourceColumn: evaluated
+
+		annotation SummarizationSetBy = User
+
+	column model_name
+		dataType: string
+		lineageTag: 4667b7c0-4251-47fd-a24b-0528af017187
+		summarizeBy: none
+		sourceColumn: model_name
+
+		annotation SummarizationSetBy = User
+
+	column model_version
+		dataType: string
+		lineageTag: acb8e57f-dbc0-415f-baaa-995f314ee532
+		summarizeBy: none
+		sourceColumn: model_version
+
+		annotation SummarizationSetBy = User
+
+	column score
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 3c8e81d6-65ef-444a-8968-a6b6a7523e99
+		summarizeBy: none
+		sourceColumn: score
+
+		annotation SummarizationSetBy = User
+
+	column threshold
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 236f9a17-bed5-4430-8223-231c4a298069
+		summarizeBy: none
+		sourceColumn: threshold
+
+		annotation SummarizationSetBy = User
+
+	column decision
+		dataType: string
+		lineageTag: 3718772d-ec7b-45ca-8af0-c52cc1a8e0d9
+		summarizeBy: none
+		sourceColumn: decision
+
+		annotation SummarizationSetBy = User
+
+	column freight_ratio
+		dataType: double
+		formatString: 0.0%
+		lineageTag: e068bc25-0b97-48f0-b890-58fe2df6b919
+		summarizeBy: none
+		sourceColumn: freight_ratio
+
+		annotation SummarizationSetBy = User
+
+	column statut_livraison
+		dataType: string
+		lineageTag: e7b580c5-ad7a-4554-82fe-2daf69483d9b
+		summarizeBy: none
+		sourceColumn: statut_livraison
+
+		annotation SummarizationSetBy = User
+
+	column decision_libelle
+		dataType: string
+		lineageTag: c7df9eec-172a-4cc9-82cf-0550f730e2b5
+		summarizeBy: none
+		sourceColumn: decision_libelle
+
+		annotation SummarizationSetBy = User
+
+	column lot
+		dataType: string
+		lineageTag: 738b929d-bfde-44fb-87a8-de7b196f9247
+		summarizeBy: none
+		sourceColumn: lot
+
+		annotation SummarizationSetBy = User
+
+	partition FactCommandes = m
+		mode: import
+		source =
+				// Auteur : Ahmed Ben Arfa
+				// fact_commandes.csv (08_export_gold.py et subscriber en ligne). Colonnes ajoutées :
+				// ratio de fret de la commande, statut de livraison, libellé de la décision, lot
+				// (rejeu principal ou lot de démonstration, d'après le paramètre DebutLotDemo).
+				let
+				    Source = LireCsv("datalake\gold\export\fact_commandes.csv"),
+				    Vides = Table.TransformColumns(Source, {}, each if _ = "" then null else _),
+				    Types = Table.TransformColumnTypes(Vides, {{"order_id", type text}, {"event_id", type text}, {"run_id", type text}, {"order_purchase_timestamp", type datetime}, {"order_delivered_customer_date", type datetime}, {"delivered_date", type date}, {"estimated_date", type date}, {"customer_state", type text}, {"items_price_sum", type number}, {"freight_sum", type number}, {"n_items", Int64.Type}, {"delivery_days", type number}, {"is_late", Int64.Type}, {"late_days", Int64.Type}, {"quality_status", type text}, {"quality_reason", type text}, {"evaluated", Int64.Type}, {"model_name", type text}, {"model_version", type text}, {"score", type number}, {"threshold", type number}, {"decision", type text}}, "en-US"),
+				    Ratio = Table.AddColumn(Types, "freight_ratio", each if [items_price_sum] = null or [items_price_sum] = 0 then null else [freight_sum] / [items_price_sum], type nullable number),
+				    Statut = Table.AddColumn(Ratio, "statut_livraison", each if [is_late] = null then "Sans date promise" else if [is_late] = 1 then "En retard" else "À l'heure", type text),
+				    Libelle = Table.AddColumn(Statut, "decision_libelle", each if [decision] = "signalee" then "Commande à examiner" else if [decision] = "non_signalee" then "Non signalée" else "Non évaluée", type text),
+				    Lot = Table.AddColumn(Libelle, "lot", each if [delivered_date] <> null and [delivered_date] >= Date.FromText(DebutLotDemo, [Format = "yyyy-MM-dd"]) then "Lot de démonstration" else "Rejeu principal", type text)
+				in
+				    Lot
+
+	annotation PBI_ResultType = Table

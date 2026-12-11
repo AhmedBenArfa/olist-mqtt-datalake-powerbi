@@ -1,0 +1,291 @@
+/// Mesures DAX du rapport (docs/mesures_dax.md), rangées par dossier
+table Mesures
+	lineageTag: 62ef0d29-4d8d-4df3-a619-703512116146
+
+	/// Nombre distinct de commandes (order_id n'est jamais sommé)
+	measure 'Commandes livrées' = DISTINCTCOUNT ( FactCommandes[order_id] )
+		formatString: #,0
+		displayFolder: 1. Volumes
+		lineageTag: efc36daf-f0f0-4e2f-8c42-ed85e9eafe6f
+
+	/// Livrées sans date de livraison client : hors du fait, non filtrées par les segments
+	measure 'Commandes hors rejeu' = COUNTROWS ( HorsRejeu ) + 0
+		formatString: #,0
+		displayFolder: 1. Volumes
+		lineageTag: 2d740125-d653-4160-a635-0498a1bd948a
+
+	/// Moyenne des durées calculables (achat -> livraison, jours décimaux)
+	measure 'Durée moyenne de livraison' = AVERAGE ( FactCommandes[delivery_days] )
+		formatString: 0.0
+		displayFolder: 2. Délais et ponctualité
+		lineageTag: 45790a73-fbd5-4251-a761-818cd6b0a266
+
+	/// Médiane des durées calculables : moins sensible aux livraisons très longues
+	measure 'Durée médiane de livraison' = MEDIAN ( FactCommandes[delivery_days] )
+		formatString: 0.0
+		displayFolder: 2. Délais et ponctualité
+		lineageTag: dbaf85f6-9919-416b-91e2-ed163481d41f
+
+	/// Dénominateur de la ponctualité : dates réelle et promise valides
+	measure 'Commandes avec date promise' = CALCULATE ( COUNTROWS ( FactCommandes ), FactCommandes[statut_livraison] <> "Sans date promise" ) + 0
+		formatString: #,0
+		displayFolder: 2. Délais et ponctualité
+		lineageTag: b5d4941e-630e-4cb2-be4a-7dffe748aee4
+
+	/// Livrées au plus tard le jour promis (livraison le jour promis = à l'heure)
+	measure 'Commandes à l''heure' = CALCULATE ( COUNTROWS ( FactCommandes ), FactCommandes[statut_livraison] = "À l'heure" ) + 0
+		formatString: #,0
+		displayFolder: 2. Délais et ponctualité
+		lineageTag: 0e9a1a32-4354-48ef-a1cf-53b4aae5a44a
+
+	/// À l'heure / commandes avec les deux dates valides
+	measure 'Taux de livraison à l''heure' = DIVIDE ( [Commandes à l'heure], [Commandes avec date promise] )
+		formatString: 0.0%
+		displayFolder: 2. Délais et ponctualité
+		lineageTag: 9c097e26-f078-4a37-9855-7f0082c1e5d9
+
+	/// Jour de livraison postérieur au jour promis
+	measure 'Commandes en retard' = CALCULATE ( COUNTROWS ( FactCommandes ), FactCommandes[statut_livraison] = "En retard" ) + 0
+		formatString: #,0
+		displayFolder: 2. Délais et ponctualité
+		lineageTag: 028dd28d-5ae3-4b1f-b54a-cf5df6db2c0d
+
+	/// En retard / commandes avec les deux dates valides
+	measure 'Taux de retard' = DIVIDE ( [Commandes en retard], [Commandes avec date promise] )
+		formatString: 0.0%
+		displayFolder: 2. Délais et ponctualité
+		lineageTag: 5dd09f25-aa62-46cc-97d6-bdf2a8d7fd41
+
+	/// Moyenne de late_days sur les seules commandes en retard
+	measure 'Retard moyen (jours)' = CALCULATE ( AVERAGE ( FactCommandes[late_days] ), FactCommandes[statut_livraison] = "En retard" )
+		formatString: 0.0
+		displayFolder: 2. Délais et ponctualité
+		lineageTag: 3564472a-fa0d-44c0-b164-b25f5d4dd061
+
+	/// Hors du dénominateur de la ponctualité, toujours évaluées par le modèle
+	measure 'Commandes sans date promise' = CALCULATE ( COUNTROWS ( FactCommandes ), FactCommandes[statut_livraison] = "Sans date promise" ) + 0
+		formatString: #,0
+		displayFolder: 2. Délais et ponctualité
+		lineageTag: 1b24e5f5-dd07-44db-80e3-82d487af5a18
+
+	/// Somme des prix des articles, unité de la source ; ni une marge ni un chiffre d'affaires
+	measure 'Valeur des articles' = SUM ( FactCommandes[items_price_sum] )
+		formatString: #,0.00
+		displayFolder: 3. Frais
+		lineageTag: a19fe486-0b86-446c-b48d-5b89e374d758
+
+	/// Somme des frais de transport, unité de la source
+	measure 'Fret total' = SUM ( FactCommandes[freight_sum] )
+		formatString: #,0.00
+		displayFolder: 3. Frais
+		lineageTag: 937386f4-5b11-4b26-8b37-c1d9b00ae0ea
+
+	/// Somme du fret / somme de la valeur des articles (jamais la moyenne des ratios)
+	measure 'Ratio de fret' = DIVIDE ( [Fret total], [Valeur des articles] )
+		formatString: 0.0%
+		displayFolder: 3. Frais
+		lineageTag: 42e5b6b3-919e-489d-bc8e-08e8d698e675
+
+	/// Fret total / commandes livrées
+	measure 'Fret moyen par commande' = DIVIDE ( [Fret total], [Commandes livrées] )
+		formatString: #,0.00
+		displayFolder: 3. Frais
+		lineageTag: 5c5dc670-1fa8-4ac2-a5cd-4f6a80dc9f40
+
+	/// Commandes éligibles scorées par le modèle retenu
+	measure 'Commandes évaluées' = CALCULATE ( COUNTROWS ( FactCommandes ), FactCommandes[evaluated] = 1 ) + 0
+		formatString: #,0
+		displayFolder: 4. Alertes
+		lineageTag: 79f5b842-d086-4761-b818-92493a0db02c
+
+	/// Commandes à examiner : score > seuil figé
+	measure 'Commandes signalées' = CALCULATE ( COUNTROWS ( FactCommandes ), FactCommandes[decision] = "signalee" ) + 0
+		formatString: #,0
+		displayFolder: 4. Alertes
+		lineageTag: c1b0ce4f-bb2f-4cf8-9f6c-965eae744a9e
+
+	/// Signalées / évaluées ; bilan honnête sur la période de test uniquement
+	measure 'Taux d''alertes' = DIVIDE ( [Commandes signalées], [Commandes évaluées] )
+		formatString: 0.00%
+		displayFolder: 4. Alertes
+		lineageTag: 268569bb-dd16-4645-aaab-ff748d9572e0
+
+	/// Non éligibles : score vide et motif, jamais considérées comme normales
+	measure 'Commandes non évaluées' = CALCULATE ( COUNTROWS ( FactCommandes ), FactCommandes[evaluated] = 0 ) + 0
+		formatString: #,0
+		displayFolder: 4. Alertes
+		lineageTag: b5d4ad68-6aec-4c5f-a52b-0ae89512ab4a
+
+	/// quality_status = non_eligible
+	measure 'Commandes non éligibles' = CALCULATE ( COUNTROWS ( FactCommandes ), FactCommandes[quality_status] = "non_eligible" ) + 0
+		formatString: #,0
+		displayFolder: 4. Alertes
+		lineageTag: 24fe1283-127e-41b9-9614-85c3dc506872
+
+	/// Commandes présentes dans comparaison_methodes.csv
+	measure 'Commandes comparées' = COUNTROWS ( ComparaisonMethodes ) + 0
+		formatString: #,0
+		displayFolder: 5. Méthodes
+		lineageTag: 072c0d51-d0fc-4fc2-b192-7d14d41b5456
+
+	/// Décision d'Isolation Forest (modèle retenu)
+	measure 'Signalées par Isolation Forest' = CALCULATE ( COUNTROWS ( ComparaisonMethodes ), ComparaisonMethodes[flag_iforest] = 1 ) + 0
+		formatString: #,0
+		displayFolder: 5. Méthodes
+		lineageTag: e91006f3-f641-4e0e-ad18-d8246a0d9794
+
+	/// Décision de la règle statistique (méthode de comparaison)
+	measure 'Signalées par la règle statistique' = CALCULATE ( COUNTROWS ( ComparaisonMethodes ), ComparaisonMethodes[flag_stat] = 1 ) + 0
+		formatString: #,0
+		displayFolder: 5. Méthodes
+		lineageTag: 942db8f3-ff8b-4448-a556-4ccf89c4370f
+
+	/// Accord des deux détecteurs
+	measure 'Signalées par les deux méthodes' = CALCULATE ( COUNTROWS ( ComparaisonMethodes ), ComparaisonMethodes[flag_stat] = 1, ComparaisonMethodes[flag_iforest] = 1 ) + 0
+		formatString: #,0
+		displayFolder: 5. Méthodes
+		lineageTag: a74dfcb6-8539-4ae5-b64d-9b66502c17c4
+
+	/// Signalées par la règle / commandes évaluées par la règle
+	measure 'Taux d''alertes de la règle statistique' = DIVIDE ( [Signalées par la règle statistique], CALCULATE ( COUNTROWS ( ComparaisonMethodes ), NOT ISBLANK ( ComparaisonMethodes[flag_stat] ) ) )
+		formatString: 0.00%
+		displayFolder: 5. Méthodes
+		lineageTag: e760cb27-d015-4189-9bfb-7251673c36a0
+
+	/// Signalées par Isolation Forest / commandes évaluées
+	measure 'Taux d''alertes d''Isolation Forest' = DIVIDE ( [Signalées par Isolation Forest], CALCULATE ( COUNTROWS ( ComparaisonMethodes ), NOT ISBLANK ( ComparaisonMethodes[flag_iforest] ) ) )
+		formatString: 0.00%
+		displayFolder: 5. Méthodes
+		lineageTag: f95b64f5-d437-4ffd-8ccc-731e0f1b9f78
+
+	/// Seuil du modèle retenu, calibré sur la validation puis figé (model_version)
+	measure 'Seuil figé' = MAX ( FactCommandes[threshold] )
+		formatString: 0.0000
+		displayFolder: 5. Méthodes
+		lineageTag: e71c8e75-d94a-40e3-884e-01921a856df6
+
+	/// Identifiant de la commande de la fiche (filtre d'extraction)
+	measure 'Commande affichée' = IF ( HASONEVALUE ( FactCommandes[order_id] ), VALUES ( FactCommandes[order_id] ), "Aucune commande choisie" )
+		displayFolder: 6. Fiche commande
+		lineageTag: 465058ef-0493-4aa8-bb64-a6f1182329d7
+
+	/// Région client de la commande
+	measure 'Région de la commande' = SELECTEDVALUE ( FactCommandes[customer_state] )
+		displayFolder: 6. Fiche commande
+		lineageTag: 176629d8-1a5a-4f9a-9fa6-800d2eaad8a8
+
+	/// Commande à examiner, non signalée ou non évaluée
+	measure 'Décision du modèle' = SELECTEDVALUE ( FactCommandes[decision_libelle] )
+		displayFolder: 6. Fiche commande
+		lineageTag: 2d21c61e-afaf-493f-af24-4418ced78206
+
+	/// Score d'Isolation Forest (plus il est élevé, plus le profil est inhabituel)
+	measure 'Score de la commande' = SELECTEDVALUE ( FactCommandes[score] )
+		formatString: 0.0000
+		displayFolder: 6. Fiche commande
+		lineageTag: c9516932-5c37-463a-a057-135ecf6d9614
+
+	/// Durée achat -> livraison de la commande, en jours
+	measure 'Durée de la commande' = SELECTEDVALUE ( FactCommandes[delivery_days] )
+		formatString: 0.0
+		displayFolder: 6. Fiche commande
+		lineageTag: ceec493d-2734-4aca-87bb-3abed46c87b0
+
+	/// Fret / valeur des articles de la commande
+	measure 'Ratio de fret de la commande' = SELECTEDVALUE ( FactCommandes[freight_ratio] )
+		formatString: 0.0%
+		displayFolder: 6. Fiche commande
+		lineageTag: aef2fcfc-c4e9-44e8-97fb-eebed9ca270a
+
+	/// Valeur des articles de la commande
+	measure 'Valeur de la commande' = SELECTEDVALUE ( FactCommandes[items_price_sum] )
+		formatString: #,0.00
+		displayFolder: 6. Fiche commande
+		lineageTag: 9f53faa2-4fff-487b-817c-d81bcdc81264
+
+	/// Frais de transport de la commande
+	measure 'Fret de la commande' = SELECTEDVALUE ( FactCommandes[freight_sum] )
+		formatString: #,0.00
+		displayFolder: 6. Fiche commande
+		lineageTag: e7a347e4-d86d-4dea-ad48-b2d2fdb53aa1
+
+	/// Nombre d'articles de la commande
+	measure 'Articles de la commande' = SELECTEDVALUE ( FactCommandes[n_items] )
+		formatString: 0
+		displayFolder: 6. Fiche commande
+		lineageTag: fb85325c-b905-4cdc-8c4a-d8ca1b7cc1e0
+
+	/// À l'heure, en retard ou sans date promise
+	measure 'Statut de livraison' = SELECTEDVALUE ( FactCommandes[statut_livraison] )
+		displayFolder: 6. Fiche commande
+		lineageTag: 4902c5bc-ccc7-4e27-835e-df258a5a2b19
+
+	/// Jours de retard observés (0 si à l'heure)
+	measure 'Jours de retard de la commande' = SELECTEDVALUE ( FactCommandes[late_days] )
+		formatString: 0
+		displayFolder: 6. Fiche commande
+		lineageTag: d6dc9eb2-44ec-421f-b1c2-341fa7a1647e
+
+	/// Score de la méthode de comparaison pour la même commande
+	measure 'Score de la règle statistique' = SELECTEDVALUE ( ComparaisonMethodes[score_stat] )
+		formatString: 0.00
+		displayFolder: 6. Fiche commande
+		lineageTag: 60694184-7568-4284-8058-817dd3fc8b0e
+
+	/// Décision de la méthode de comparaison pour la même commande
+	measure 'Décision de la règle statistique' = SWITCH ( SELECTEDVALUE ( ComparaisonMethodes[flag_stat] ), 1, "Signalée", 0, "Non signalée", "Non évaluée" )
+		displayFolder: 6. Fiche commande
+		lineageTag: 577298ae-b6e5-4ddb-901e-b7f30a94f9d7
+
+	/// Référence descriptive : médiane des durées de la région de la commande, période filtrée
+	measure 'Durée médiane de la région' =
+			VAR Region = SELECTEDVALUE ( FactCommandes[customer_state] )
+			RETURN
+			    CALCULATE ( MEDIAN ( FactCommandes[delivery_days] ), REMOVEFILTERS ( FactCommandes ), FactCommandes[customer_state] = Region )
+		formatString: 0.0
+		displayFolder: 6. Fiche commande
+		lineageTag: dbdebef9-d65f-4849-956f-78f5f1e6d962
+
+	/// Référence descriptive : fret / valeur des articles de la région, période filtrée
+	measure 'Ratio de fret de la région' =
+			VAR Region = SELECTEDVALUE ( FactCommandes[customer_state] )
+			RETURN
+			    CALCULATE ( DIVIDE ( SUM ( FactCommandes[freight_sum] ), SUM ( FactCommandes[items_price_sum] ) ), REMOVEFILTERS ( FactCommandes ), FactCommandes[customer_state] = Region )
+		formatString: 0.0%
+		displayFolder: 6. Fiche commande
+		lineageTag: 92d99121-6b89-4f8a-b633-2820e49fe78d
+
+	/// Commandes livrées de la région de la commande, période filtrée
+	measure 'Commandes de la région' =
+			VAR Region = SELECTEDVALUE ( FactCommandes[customer_state] )
+			RETURN
+			    CALCULATE ( DISTINCTCOUNT ( FactCommandes[order_id] ), REMOVEFILTERS ( FactCommandes ), FactCommandes[customer_state] = Region )
+		formatString: #,0
+		displayFolder: 6. Fiche commande
+		lineageTag: 720e8854-186f-48f3-a5f2-ea218af53689
+
+	/// Taux d'alertes de la région de la commande, période filtrée
+	measure 'Taux d''alertes de la région' =
+			VAR Region = SELECTEDVALUE ( FactCommandes[customer_state] )
+			RETURN
+			    CALCULATE ( [Taux d'alertes], REMOVEFILTERS ( FactCommandes ), FactCommandes[customer_state] = Region )
+		formatString: 0.00%
+		displayFolder: 6. Fiche commande
+		lineageTag: e985eff2-efac-4e45-b49c-266586f3e297
+
+	column Colonne_Masquee
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2a740fff-c285-4d89-87a0-fb4f95eed8b2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Colonne_Masquee]
+
+		annotation SummarizationSetBy = User
+
+	partition Mesures = calculated
+		mode: import
+		source =
+				// Auteur : Ahmed Ben Arfa
+				ROW ( "Colonne_Masquee", 0 )

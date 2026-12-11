@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "LivraisonsAtypiques"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ac94ffe1-a5ab-4d43-86fe-93d2109adf18"
+  }
+}
