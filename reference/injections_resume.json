@@ -1,0 +1,22 @@
+{
+  "graine": 42,
+  "part": 0.01,
+  "commandes_test": 19385,
+  "commandes_test_eligibles": 19385,
+  "alterations": {
+    "fret_multiplie": 97,
+    "livraison_retardee": 97
+  },
+  "controles": {
+    "uniquement_periode_test": true,
+    "nombre_attendu": true,
+    "moitie_moitie": true,
+    "commandes_distinctes": true,
+    "memes_commandes_et_colonnes": true,
+    "commandes_non_tirees_identiques": true,
+    "fret_seul_change": true,
+    "date_seule_change": true,
+    "aucune_colonne_injection_dans_la_copie": true,
+    "reference_complete": true
+  }
+}
