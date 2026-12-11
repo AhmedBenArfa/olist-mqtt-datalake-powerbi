@@ -1,0 +1,27 @@
+{
+  "lots": [
+    {
+      "run_id": "injecte_v1",
+      "scenario": "injecte",
+      "entree": "work\\orders_test_injecte.parquet",
+      "filtres": {
+        "from_date": null,
+        "to_date": null,
+        "limit": null
+      },
+      "cadence_demandee": 200,
+      "commandes_emises": 19385,
+      "doublons_emis": 0,
+      "invalides_emis": 0,
+      "messages_emis": 19385,
+      "messages_confirmes_par_le_broker": 19385,
+      "premiere_livraison_historique": "2018-06-08 00:04:28",
+      "derniere_livraison_historique": "2018-10-17 13:22:46",
+      "debut_utc": "2026-12-11T04:22:39.966804+00:00",
+      "fin_utc": "2026-12-11T04:24:16.910426+00:00",
+      "duree_secondes": 96.946,
+      "cadence_observee": 200.0
+    }
+  ],
+  "total_commandes_emises": 19385
+}

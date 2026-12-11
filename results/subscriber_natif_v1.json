@@ -1,0 +1,20 @@
+{
+  "sessions": [
+    {
+      "scenario": "natif",
+      "debut_utc": "2026-12-11T04:11:23.541720+00:00",
+      "fin_utc": "2026-12-11T04:22:23.524286+00:00",
+      "recus": 94810,
+      "rejetes": 0,
+      "doublons": 0,
+      "ecrits_silver": 94810,
+      "eligibles": 94810,
+      "non_eligibles": 0,
+      "evalues": 94810,
+      "signales_stat": 1489,
+      "signales_iforest": 1323,
+      "ajoutes_export": 0,
+      "event_id_distincts_en_silver": 94810
+    }
+  ]
+}

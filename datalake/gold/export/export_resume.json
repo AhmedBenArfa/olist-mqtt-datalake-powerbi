@@ -1,0 +1,26 @@
+{
+  "run_id": "natif_v1",
+  "modele": "iforest",
+  "model_version": "v1",
+  "commandes": 94810,
+  "commandes_evaluees": 94810,
+  "commandes_signalees": 1323,
+  "sans_region": 0,
+  "premier_jour_livre": "2016-10-11",
+  "dernier_jour_livre": "2018-08-26",
+  "calendrier_jusqu_au": "2018-10-17",
+  "controles": {
+    "order_id_unique_dans_le_fait": true,
+    "une_ligne_par_commande_gold": true,
+    "aucune_ligne_injectee": true,
+    "un_seul_run_id": true,
+    "un_seul_modele": true,
+    "cle_date_unique": true,
+    "cle_region_unique": true,
+    "dates_du_fait_dans_la_dimension": true,
+    "regions_du_fait_dans_la_dimension": true,
+    "decision_presente_si_evaluee": true,
+    "decision_vide_si_non_evaluee": true,
+    "comparaison_meme_commandes": true
+  }
+}

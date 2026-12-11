@@ -51,11 +51,11 @@
       "max_samples": 256
     },
     "model_version": "v1",
-    "retained_model": null
+    "retained_model": "iforest"
   },
   "seed": 42,
   "export": {
-    "run_id": null
+    "run_id": "natif_v1"
   },
   "injection": {
     "share": 0.01,

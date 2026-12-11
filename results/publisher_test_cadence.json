@@ -1,0 +1,27 @@
+{
+  "lots": [
+    {
+      "run_id": "test_cadence",
+      "scenario": "natif",
+      "entree": "D:\\Projet\\olist-mqtt-datalake-powerbi\\work\\orders_split.parquet",
+      "filtres": {
+        "from_date": "2017-01-01",
+        "to_date": null,
+        "limit": 10000
+      },
+      "cadence_demandee": 1000.0,
+      "commandes_emises": 10000,
+      "doublons_emis": 0,
+      "invalides_emis": 0,
+      "messages_emis": 10000,
+      "messages_confirmes_par_le_broker": 10000,
+      "premiere_livraison_historique": "2017-01-11 13:14:05",
+      "derniere_livraison_historique": "2017-06-05 13:33:13",
+      "debut_utc": "2026-12-11T04:24:17.596439+00:00",
+      "fin_utc": "2026-12-11T04:24:27.612614+00:00",
+      "duree_secondes": 10.016,
+      "cadence_observee": 998.5
+    }
+  ],
+  "total_commandes_emises": 10000
+}

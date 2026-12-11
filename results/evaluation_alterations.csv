@@ -1,0 +1,5 @@
+alteration_type,methode,alterees_evaluees,signalees,part_signalee,score_median
+fret_multiplie,stat,97,44,0.453608,5.595243
+fret_multiplie,iforest,97,61,0.628866,0.657098
+livraison_retardee,stat,97,3,0.030928,2.553695
+livraison_retardee,iforest,97,4,0.041237,0.454908

@@ -7,7 +7,11 @@ __pycache__/
 source/*.csv
 
 # Tables intermédiaires et Data Lake complet (reconstruits par les scripts)
-datalake/
+# Data Lake non versionné, sauf les exports Power BI
+datalake/*
+!datalake/gold/
+datalake/gold/*
+!datalake/gold/export/
 work/
 
 # Configuration locale (chemins du poste) : seule config.example.json est versionnée

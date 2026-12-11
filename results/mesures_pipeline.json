@@ -1,0 +1,103 @@
+{
+  "rejeux": {
+    "natif_v1": {
+      "scenario": "natif",
+      "run_id": "natif_v1",
+      "commandes_decidees": 94810,
+      "latence_secondes": {
+        "mediane": 2.542,
+        "percentile_95": 4.793,
+        "maximum": 5.082,
+        "minimum": 0.039
+      },
+      "premiere_publication_utc": "2026-12-11T04:11:24.950464+00:00",
+      "derniere_decision_utc": "2026-12-11T04:19:18.591228+00:00",
+      "duree_secondes": 473.641,
+      "debit_commandes_par_seconde": 200.17,
+      "latence_negative": 0,
+      "bilan": {
+        "lots_publies": 1,
+        "sessions_subscriber": 1,
+        "commandes_emises": 94810,
+        "doublons_emis": 0,
+        "invalides_emis": 0,
+        "messages_confirmes_par_le_broker": 94810,
+        "messages_emis": 94810,
+        "recus_sous_ce_run_id": 94810,
+        "rejetes": 0,
+        "doublons_ecartes": 0,
+        "conserves_silver": 94810,
+        "evalues": 94810,
+        "lignes_bronze": 94810,
+        "lignes_gold": 94810,
+        "commandes_emises_moins_conservees": 0
+      }
+    },
+    "injecte_v1": {
+      "scenario": "injecte",
+      "run_id": "injecte_v1",
+      "commandes_decidees": 19385,
+      "latence_secondes": {
+        "mediane": 2.533,
+        "percentile_95": 4.808,
+        "maximum": 5.118,
+        "minimum": 0.041
+      },
+      "premiere_publication_utc": "2026-12-11T04:22:40.167470+00:00",
+      "derniere_decision_utc": "2026-12-11T04:24:21.312279+00:00",
+      "duree_secondes": 101.145,
+      "debit_commandes_par_seconde": 191.66,
+      "latence_negative": 0,
+      "bilan": {
+        "lots_publies": 1,
+        "sessions_subscriber": 1,
+        "commandes_emises": 19385,
+        "doublons_emis": 0,
+        "invalides_emis": 0,
+        "messages_confirmes_par_le_broker": 19385,
+        "messages_emis": 19385,
+        "recus_sous_ce_run_id": 19385,
+        "rejetes": 0,
+        "doublons_ecartes": 0,
+        "conserves_silver": 19385,
+        "evalues": 19385,
+        "lignes_bronze": 19385,
+        "lignes_gold": 19385,
+        "commandes_emises_moins_conservees": 0
+      }
+    },
+    "test_cadence": {
+      "scenario": "natif",
+      "run_id": "test_cadence",
+      "commandes_decidees": 10000,
+      "latence_secondes": {
+        "mediane": 2.666,
+        "percentile_95": 4.863,
+        "maximum": 5.171,
+        "minimum": 0.16
+      },
+      "premiere_publication_utc": "2026-12-11T04:24:17.660992+00:00",
+      "derniere_decision_utc": "2026-12-11T04:24:31.247948+00:00",
+      "duree_secondes": 13.587,
+      "debit_commandes_par_seconde": 736.0,
+      "latence_negative": 0,
+      "bilan": {
+        "lots_publies": 1,
+        "sessions_subscriber": 1,
+        "commandes_emises": 10000,
+        "doublons_emis": 0,
+        "invalides_emis": 0,
+        "messages_confirmes_par_le_broker": 10000,
+        "messages_emis": 10000,
+        "recus_sous_ce_run_id": 10000,
+        "rejetes": 0,
+        "doublons_ecartes": 0,
+        "conserves_silver": 10000,
+        "evalues": 10000,
+        "lignes_bronze": 10000,
+        "lignes_gold": 10000,
+        "commandes_emises_moins_conservees": 0
+      }
+    }
+  }
+}

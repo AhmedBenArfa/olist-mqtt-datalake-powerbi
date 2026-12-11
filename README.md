@@ -213,10 +213,10 @@ n'est codé en dur.
 
 # Flux : terminal 1 = broker (voir ci-dessus), terminal 2 = subscriber, terminal 3 = publisher
 .\env\Scripts\python.exe scripts\07_subscriber.py --config config\config.json
-.\env\Scripts\python.exe scripts\06_publisher.py --config config\config.json --scenario natif --run-id <run_id>
+.\env\Scripts\python.exe scripts\06_publisher.py --config config\config.json --scenario natif --run-id natif_v1 --to-date 2018-08-26
 
 # Exports Power BI et contrôles
-.\env\Scripts\python.exe scripts\08_export_gold.py --config config\config.json --run-id <run_id>
+.\env\Scripts\python.exe scripts\08_export_gold.py --config config\config.json
 .\env\Scripts\python.exe scripts\run_checks.py --config config\config.json
 ```
 
@@ -232,9 +232,12 @@ Tests de robustesse du flux (avec un `run_id` de test, distinct du rejeu princip
 
 ```powershell
 .\env\Scripts\python.exe scripts\09_inject_alterations.py --config config\config.json
-.\env\Scripts\python.exe scripts\06_publisher.py --config config\config.json --scenario injecte --run-id <run_id_injecte> --input <copie_alteree>
-.\env\Scripts\python.exe scripts\10_evaluate.py --config config\config.json
-.\env\Scripts\python.exe scripts\11_measure_pipeline.py --config config\config.json --run-id <run_id>
+.\env\Scripts\python.exe scripts\06_publisher.py --config config\config.json --scenario injecte --run-id injecte_v1 --input work\orders_test_injecte.parquet
+.\env\Scripts\python.exe scripts\10_evaluate.py --config config\config.json --run-id-injecte injecte_v1
+.\env\Scripts\python.exe scripts\11_measure_pipeline.py --config config\config.json --run-id natif_v1 --scenario natif
+
+# Lot de démonstration (devant l'enseignant), puis Actualiser dans Power BI
+.\env\Scripts\python.exe scripts\06_publisher.py --config config\config.json --scenario natif --run-id natif_v1 --from-date 2018-08-27 --rate 20
 ```
 
 > Cette section est tenue à jour au fil de l'écriture des scripts (voir l'état d'avancement).
@@ -326,21 +329,21 @@ Les définitions des mesures sont dans [`docs/mesures_dax.md`](docs/mesures_dax.
 | 3 | `04_fit_iforest.py` (Isolation Forest) | ✅ |
 | 3 | `05_calibrate_thresholds.py` : seuils figés (version `v1`) | ✅ |
 | 3 | Détection dans le subscriber, couche Gold, export en ligne | ✅ |
-| 3 | Export Gold, injections, évaluation, mesures du pipeline, `run_checks.py` | ⬜ |
+| 3 | Rejeu principal `natif_v1`, export Gold, injections, évaluation, mesures du pipeline, `run_checks.py` | ✅ |
 | 4 | Power BI, échantillons, README final, archive ZIP, répétition de la démo | ⬜ |
 
-### Décisions en attente
+### Décisions prises
 
-| Point ouvert | Clé de configuration |
-| --- | --- |
-| Périmètre du rejeu natif pour Power BI (tout l'historique ou test seul) | — |
-| Lot de démonstration (date de coupure, même `run_id`) | `export.run_id` |
-| Modèle retenu pour l'export principal | `detection.retained_model` |
-| Répartition des deux types d'altération injectée | — |
+| Point ouvert | Décision | Clé de configuration |
+| --- | --- | --- |
+| Dispersion et combinaison de la règle statistique | Médiane et écart absolu médian ; maximum des deux écarts, borné à 0 | — |
+| Effectif minimal par région | 30 commandes d'apprentissage | `detection.min_region_count` |
+| Variables d'Isolation Forest | Valeur, fret, ratio (logarithme) et durée ; sans `n_items` | `detection.iforest` |
+| Périmètre du rejeu natif | Toutes les commandes ; période dans la dimension date | — |
+| Lot de démonstration | `natif_v1` jusqu'au 2018-08-26 ; suite publiée pendant la démonstration | `export.run_id` |
+| Modèle retenu pour Power BI | Isolation Forest | `detection.retained_model` |
+| Répartition des altérations | Moitié fret × 5, moitié livraison + 15 jours | — |
 
-Décisions déjà prises : médiane et écart absolu médian pour la règle statistique ;
-30 commandes minimum par région avant repli global (`detection.min_region_count`) ;
-Isolation Forest sur valeur, fret et ratio (logarithme) et durée, sans `n_items` (`detection.iforest`).
 Chaque décision est consignée dans [`docs/journal.md`](docs/journal.md).
 
 ---

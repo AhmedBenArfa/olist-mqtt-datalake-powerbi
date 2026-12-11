@@ -1,0 +1,80 @@
+{
+  "run_id_natif": "natif_v1",
+  "run_id_injecte": "injecte_v1",
+  "model_version": "v1",
+  "seuils": {
+    "stat": 7.046007174314888,
+    "iforest": 0.6399419599775905
+  },
+  "date_calibration_utc": "2026-12-10T18:36:34+00:00",
+  "periode_test_debut_apres": "2018-06-07",
+  "test_natif": {
+    "commandes": 17725,
+    "evaluees": 17725,
+    "non_evaluees": 0,
+    "premier_jour": "2018-06-08",
+    "dernier_jour": "2018-08-26",
+    "signalees": {
+      "stat": 238,
+      "iforest": 272
+    },
+    "taux_signalement": {
+      "stat": 0.013427,
+      "iforest": 0.015346
+    },
+    "accord": {
+      "deux_methodes": 84,
+      "regle_statistique_seule": 154,
+      "isolation_forest_seul": 188,
+      "aucune": 17299
+    }
+  },
+  "scenario_injecte": {
+    "commandes_recues": 19385,
+    "alterees_dans_la_reference": 194,
+    "alterees_recues_et_evaluees": 194,
+    "part_signalee_toutes_alterations": {
+      "stat": 0.242268,
+      "iforest": 0.335052
+    },
+    "part_signalee_non_alterees": {
+      "stat": 0.013913,
+      "iforest": 0.015059
+    }
+  },
+  "alterations_par_type": [
+    {
+      "alteration_type": "fret_multiplie",
+      "methode": "stat",
+      "alterees_evaluees": 97,
+      "signalees": 44,
+      "part_signalee": 0.453608,
+      "score_median": 5.595243
+    },
+    {
+      "alteration_type": "fret_multiplie",
+      "methode": "iforest",
+      "alterees_evaluees": 97,
+      "signalees": 61,
+      "part_signalee": 0.628866,
+      "score_median": 0.657098
+    },
+    {
+      "alteration_type": "livraison_retardee",
+      "methode": "stat",
+      "alterees_evaluees": 97,
+      "signalees": 3,
+      "part_signalee": 0.030928,
+      "score_median": 2.553695
+    },
+    {
+      "alteration_type": "livraison_retardee",
+      "methode": "iforest",
+      "alterees_evaluees": 97,
+      "signalees": 4,
+      "part_signalee": 0.041237,
+      "score_median": 0.454908
+    }
+  ],
+  "remarque": "aucune etiquette d'anomalie : pas de precision, de rappel ni de F1"
+}

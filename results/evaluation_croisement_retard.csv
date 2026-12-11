@@ -1,0 +1,9 @@
+methode,decision,retard,commandes,part_des_decisions
+stat,non_signalee,a_l_heure,16718,0.956024
+stat,non_signalee,en_retard,769,0.043976
+stat,signalee,a_l_heure,191,0.802521
+stat,signalee,en_retard,47,0.197479
+iforest,non_signalee,a_l_heure,16677,0.955538
+iforest,non_signalee,en_retard,776,0.044462
+iforest,signalee,a_l_heure,232,0.852941
+iforest,signalee,en_retard,40,0.147059
