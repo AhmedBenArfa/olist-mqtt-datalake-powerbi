@@ -230,7 +230,7 @@
                 "color": "#0F2742"
               }
             },
-            "fontSize": 24,
+            "fontSize": 20,
             "fontFamily": "Segoe UI Semibold"
           }
         ],
@@ -241,7 +241,7 @@
                 "color": "#5B6B7A"
               }
             },
-            "fontSize": 10
+            "fontSize": 9
           }
         ]
       }

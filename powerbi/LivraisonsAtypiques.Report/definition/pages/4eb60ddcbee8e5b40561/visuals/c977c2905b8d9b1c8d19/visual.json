@@ -3,11 +3,11 @@
   "name": "c977c2905b8d9b1c8d19",
   "position": {
     "x": 436,
-    "y": 244,
-    "z": 8,
-    "height": 214,
+    "y": 240,
+    "z": 13,
+    "height": 216,
     "width": 404,
-    "tabOrder": 8
+    "tabOrder": 13
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -105,7 +105,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Descriptif : le retard n''est pas une étiquette du modèle'"
+                  "Value": "'Descriptif : le retard n''est pas une étiquette'"
                 }
               }
             }

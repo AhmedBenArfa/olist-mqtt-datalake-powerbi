@@ -68,6 +68,17 @@ table DimDateLivraison
 
 		annotation SummarizationSetBy = User
 
+	column debut_mois
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 00c2dc9a-d0bf-419d-9172-016f603c2a1f
+		summarizeBy: none
+		sourceColumn: debut_mois
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
 	partition DimDateLivraison = m
 		mode: import
 		source =
@@ -78,8 +89,9 @@ table DimDateLivraison
 				    Source = LireCsv("datalake\gold\export\dim_date_livraison.csv"),
 				    Vides = Table.TransformColumns(Source, {}, each if _ = "" then null else _),
 				    Types = Table.TransformColumnTypes(Vides, {{"date", type date}, {"annee", Int64.Type}, {"trimestre", Int64.Type}, {"mois", Int64.Type}, {"annee_mois", type text}, {"periode", type text}}, "en-US"),
-				    Ordre = Table.AddColumn(Types, "periode_ordre", each if [periode] = "apprentissage" then 1 else if [periode] = "validation" then 2 else 3, Int64.Type)
+				    Ordre = Table.AddColumn(Types, "periode_ordre", each if [periode] = "apprentissage" then 1 else if [periode] = "validation" then 2 else 3, Int64.Type),
+				    DebutMois = Table.AddColumn(Ordre, "debut_mois", each Date.StartOfMonth([date]), type date)
 				in
-				    Ordre
+				    DebutMois
 
 	annotation PBI_ResultType = Table

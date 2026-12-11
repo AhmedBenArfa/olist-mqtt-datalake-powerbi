@@ -15,7 +15,7 @@ Mise en page (en points de page Power BI 1280 x 720, PNG rendu en 2560 x 1440) :
   - bandeau 0-64 : pictogramme colis à gauche, place du titre à partir de x = 92,
     tracé de tournée discret à droite ;
   - trait d'accent sous le bandeau (64-67) ;
-  - bande des segments 76-124 (fond avec filtres seulement) ;
+  - bande des segments 74-134 (fond avec filtres seulement) ;
   - zone des visuels jusqu'à 692 ;
   - pied de page 692-720 : source et licence à gauche, signature à droite.
 
@@ -42,9 +42,9 @@ ROOT = Path(__file__).resolve().parents[2]
 THEME_DIR = ROOT / "powerbi" / "theme"
 WIDTH, HEIGHT, SCALE = 1280, 720, 2
 HEADER_HEIGHT = 64
-FILTER_BAND = (16, 76, 1248, 48)  # x, y, largeur, hauteur
+FILTER_BAND = (16, 74, 1248, 60)  # x, y, largeur, hauteur : segments avec leur titre
 FOOTER_TOP = 692
-SIGNATURE = "Ahmed Ben Arfa"
+SIGNATURE = "Groupe Ahmed Ben Arfa"
 SOURCES = ("Données : Olist, Brazilian E-Commerce Public Dataset (Kaggle, CC BY-NC-SA 4.0)  ·  "
            "Commandes livrées rejouées via MQTT  ·  Montants dans l'unité de la source")
 
@@ -142,8 +142,8 @@ def build_theme():
                 "rowHeaders": [{"fontColor": solid(INK)}],
             }},
             "card": {"*": {
-                "labels": [{"color": solid(NAVY), "fontSize": 24, "fontFamily": "Segoe UI Semibold"}],
-                "categoryLabels": [{"color": solid(MUTED), "fontSize": 10}],
+                "labels": [{"color": solid(NAVY), "fontSize": 20, "fontFamily": "Segoe UI Semibold"}],
+                "categoryLabels": [{"color": solid(MUTED), "fontSize": 9}],
             }},
             "slicer": {"*": {
                 "header": [{"fontColor": solid(INK), "fontFamily": "Segoe UI Semibold"}],

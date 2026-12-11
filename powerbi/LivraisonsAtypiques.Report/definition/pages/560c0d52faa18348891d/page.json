@@ -67,26 +67,28 @@
       {
         "properties": {
           "image": {
-            "name": {
-              "expr": {
-                "Literal": {
-                  "Value": "'fond_page.png'"
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'fond_page.png'"
+                  }
                 }
-              }
-            },
-            "url": {
-              "expr": {
-                "ResourcePackageItem": {
-                  "PackageName": "RegisteredResources",
-                  "PackageType": 1,
-                  "ItemName": "fond_page.png"
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "fond_page.png"
+                  }
                 }
-              }
-            },
-            "scaling": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Fit'"
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
                 }
               }
             }

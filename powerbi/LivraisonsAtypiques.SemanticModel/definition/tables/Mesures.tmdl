@@ -233,7 +233,7 @@ table Mesures
 		lineageTag: 60694184-7568-4284-8058-817dd3fc8b0e
 
 	/// Décision de la méthode de comparaison pour la même commande
-	measure 'Décision de la règle statistique' = SWITCH ( SELECTEDVALUE ( ComparaisonMethodes[flag_stat] ), 1, "Signalée", 0, "Non signalée", "Non évaluée" )
+	measure 'Décision de la règle statistique' = IF ( HASONEVALUE ( FactCommandes[order_id] ), SWITCH ( SELECTEDVALUE ( ComparaisonMethodes[flag_stat] ), 1, "Signalée", 0, "Non signalée", "Non évaluée" ) )
 		displayFolder: 6. Fiche commande
 		lineageTag: 577298ae-b6e5-4ddb-901e-b7f30a94f9d7
 

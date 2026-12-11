@@ -3,10 +3,10 @@
   "name": "e2ea214d83da32a3d9a6",
   "position": {
     "x": 28,
-    "y": 78,
+    "y": 77,
     "z": 2,
-    "height": 44,
-    "width": 210,
+    "height": 54,
+    "width": 200,
     "tabOrder": 2
   },
   "visual": {
@@ -61,7 +61,27 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Période'"
+                  "Value": "'Période du découpage'"
+                }
+              }
+            },
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "items": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
                 }
               }
             }

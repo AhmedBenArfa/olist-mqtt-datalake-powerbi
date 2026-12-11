@@ -3,11 +3,11 @@
   "name": "00d03c24afd50aa11801",
   "position": {
     "x": 16,
-    "y": 244,
-    "z": 7,
-    "height": 214,
-    "width": 420,
-    "tabOrder": 7
+    "y": 240,
+    "z": 12,
+    "height": 216,
+    "width": 380,
+    "tabOrder": 12
   },
   "visual": {
     "visualType": "lineChart",
@@ -23,11 +23,11 @@
                       "Entity": "DimDateLivraison"
                     }
                   },
-                  "Property": "annee_mois"
+                  "Property": "debut_mois"
                 }
               },
-              "queryRef": "DimDateLivraison.annee_mois",
-              "nativeQueryRef": "annee_mois",
+              "queryRef": "DimDateLivraison.debut_mois",
+              "nativeQueryRef": "debut_mois",
               "displayName": "Mois de livraison",
               "active": true
             }
@@ -62,7 +62,7 @@
                     "Entity": "DimDateLivraison"
                   }
                 },
-                "Property": "annee_mois"
+                "Property": "debut_mois"
               }
             },
             "direction": "Ascending"
@@ -113,6 +113,21 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Continuous'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

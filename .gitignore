@@ -29,3 +29,4 @@ Feuille de route*.pdf
 # Power BI : réglages locaux et cache de données du projet .pbip (recréés à l'ouverture)
 powerbi/**/.pbi/localSettings.json
 powerbi/**/.pbi/cache.abf
+powerbi/**/.pbi/editorSettings.json

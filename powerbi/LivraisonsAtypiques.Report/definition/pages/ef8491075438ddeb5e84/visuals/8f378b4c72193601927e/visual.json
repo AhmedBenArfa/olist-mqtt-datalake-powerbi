@@ -3,14 +3,14 @@
   "name": "8f378b4c72193601927e",
   "position": {
     "x": 16,
-    "y": 470,
-    "z": 8,
-    "height": 214,
-    "width": 420,
-    "tabOrder": 8
+    "y": 468,
+    "z": 13,
+    "height": 216,
+    "width": 380,
+    "tabOrder": 13
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -113,6 +113,28 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "preferredCategoryWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

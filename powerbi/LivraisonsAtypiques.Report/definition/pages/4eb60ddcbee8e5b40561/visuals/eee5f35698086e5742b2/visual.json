@@ -3,11 +3,11 @@
   "name": "eee5f35698086e5742b2",
   "position": {
     "x": 16,
-    "y": 470,
-    "z": 10,
-    "height": 214,
+    "y": 468,
+    "z": 15,
+    "height": 216,
     "width": 616,
-    "tabOrder": 10
+    "tabOrder": 15
   },
   "visual": {
     "visualType": "pivotTable",
