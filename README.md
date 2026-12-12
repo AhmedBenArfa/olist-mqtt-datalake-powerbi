@@ -159,8 +159,25 @@ sont figées dans [`requirements.txt`](requirements.txt).
 
 ## 6. Installation
 
-Prérequis : Windows (pour Power BI Desktop), Python 3, [Mosquitto](https://mosquitto.org/download/)
+Prérequis : Windows (pour Power BI Desktop), Python 3.13, [Mosquitto](https://mosquitto.org/download/)
 avec `mosquitto_pub` / `mosquitto_sub`, [Power BI Desktop](https://learn.microsoft.com/fr-fr/power-bi/fundamentals/desktop-get-the-desktop).
+
+### Installation automatique (recommandée)
+
+Double-cliquer sur **`installer.bat`** à la racine du projet. Il installe avec `winget` ce qui
+manque (Python 3.13, Mosquitto, Power BI Desktop), recrée `env\` si le dossier a été copié
+d'un autre poste (un environnement Python ne se déplace pas), installe `requirements.txt`,
+crée `config\config.json`, puis lance `scripts\outils\preparer_poste.py`, qui :
+
+- écrit le dossier du projet dans le paramètre Power BI `DossierProjet` (Power BI fermé) ;
+- vérifie la présence des CSV sources, des modèles figés et des exports Gold ;
+- remet si besoin les fins de ligne Windows des modèles JSON, sur lesquelles leurs empreintes
+  ont été calculées, puis vérifie que les modèles se chargent comme dans le subscriber.
+
+Au premier lancement de `mosquitto.exe -p 1884`, accepter l'accès réseau demandé par le
+pare-feu Windows.
+
+### Installation manuelle
 
 ```powershell
 # 1. Environnement Python isolé (pas besoin de l'activer)

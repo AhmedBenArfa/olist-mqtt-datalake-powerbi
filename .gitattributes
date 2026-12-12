@@ -1,0 +1,8 @@
+# Modèles figés : leurs empreintes SHA-256 (models/thresholds.json) ont été calculées sur
+# des fichiers en fins de ligne Windows. On impose donc CRLF à l'extraction, quel que soit
+# le réglage Git du poste, pour que le subscriber reconnaisse les mêmes modèles.
+models/*.json text eol=crlf
+models/*.joblib binary
+
+# Lanceurs Windows
+*.bat text eol=crlf
